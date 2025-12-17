@@ -2,164 +2,219 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=1080, height=1920">
+  <meta name="viewport" content="width=1080">
   <title>早教建议 - 12~14个月</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/base.css">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
-      --bg-gradient-1: #E0F7FA;
-      --bg-gradient-2: #B2EBF2;
-      --bg-gradient-3: #80DEEA;
-      --accent: #00838F;
-      --accent-light: #26C6DA;
-      --text-primary: #006064;
-      --text-secondary: #00838F;
-      --card-bg: rgba(255, 255, 255, 0.92);
-      --shadow: rgba(0, 131, 143, 0.2);
+      --primary: #00BCD4;
+      --secondary: #80DEEA;
+      --accent: #E0F7FA;
+      --text: #006064;
     }
-    body {
-      width: 1080px; height: 1920px;
-      font-family: 'Noto Sans SC', sans-serif;
-      background: linear-gradient(155deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 50%, var(--bg-gradient-3) 100%);
-      position: relative; overflow: hidden;
+
+    /* 活力青色 - 玩具主题 */
+    .poster-bg {
+      background: linear-gradient(45deg, #E0F7FA 0%, #B2EBF2 100%);
     }
-    /* 装饰 - 积木 */
-    .block { position: absolute; border-radius: 8px; }
-    .block-1 { width: 60px; height: 60px; background: rgba(255, 183, 77, 0.4); top: 120px; right: 120px; transform: rotate(15deg); }
-    .block-2 { width: 50px; height: 50px; background: rgba(244, 143, 177, 0.4); top: 160px; right: 80px; transform: rotate(-5deg); }
-    .block-3 { width: 55px; height: 55px; background: rgba(129, 199, 132, 0.4); top: 100px; right: 60px; transform: rotate(10deg); }
-    /* 装饰 - 蜡笔 */
-    .crayon { position: absolute; width: 15px; height: 80px; border-radius: 3px 3px 8px 8px; }
-    .crayon::before { content: ''; position: absolute; top: -15px; left: 3px; border-left: 4.5px solid transparent; border-right: 4.5px solid transparent; }
-    .crayon-1 { background: rgba(244, 67, 54, 0.5); bottom: 200px; left: 80px; transform: rotate(-20deg); }
-    .crayon-1::before { border-bottom: 15px solid rgba(244, 67, 54, 0.5); }
-    .crayon-2 { background: rgba(33, 150, 243, 0.5); bottom: 220px; left: 110px; transform: rotate(-10deg); }
-    .crayon-2::before { border-bottom: 15px solid rgba(33, 150, 243, 0.5); }
-    .crayon-3 { background: rgba(76, 175, 80, 0.5); bottom: 190px; left: 140px; transform: rotate(5deg); }
-    .crayon-3::before { border-bottom: 15px solid rgba(76, 175, 80, 0.5); }
-    /* 装饰 - 音符 */
-    .note { position: absolute; font-size: 40px; color: rgba(0, 131, 143, 0.2); }
-    .note-1 { top: 400px; left: 60px; transform: rotate(-15deg); }
-    .note-2 { top: 450px; left: 120px; font-size: 30px; transform: rotate(10deg); }
-    .note-3 { bottom: 350px; right: 80px; transform: rotate(-5deg); }
-    /* 装饰 - 彩虹圆弧 */
-    .rainbow { position: absolute; width: 300px; height: 150px; border-radius: 150px 150px 0 0; border: 20px solid transparent; border-top: 20px solid rgba(255, 183, 77, 0.2); border-left: 20px solid rgba(244, 143, 177, 0.2); border-right: 20px solid rgba(129, 199, 132, 0.2); top: 250px; right: -50px; }
-    /* 内容 */
-    .container { width: 100%; height: 100%; padding: 80px 60px; display: flex; flex-direction: column; position: relative; z-index: 10; }
-    .header { text-align: center; margin-bottom: 35px; }
-    .chapter-badge {
-      display: inline-block; background: linear-gradient(135deg, var(--accent), var(--accent-light));
-      color: white; font-size: 28px; font-weight: 700; padding: 12px 40px; border-radius: 50px;
-      margin-bottom: 22px; box-shadow: 0 8px 25px var(--shadow);
+
+    /* 装饰：几何积木漂浮 */
+    .block {
+      position: absolute;
+      opacity: 0.2;
+      animation: float-rotate 10s infinite linear;
     }
-    .title { font-family: 'ZCOOL KuaiLe', cursive; font-size: 68px; color: var(--text-primary); margin-bottom: 12px; }
-    .subtitle { font-size: 30px; color: var(--text-secondary); font-weight: 500; }
-    .divider { display: flex; align-items: center; justify-content: center; gap: 20px; margin: 30px 0; }
-    .divider-line { width: 100px; height: 4px; background: linear-gradient(90deg, transparent, var(--accent), transparent); border-radius: 2px; }
-    .divider-icon { font-size: 36px; }
-    .content-card {
-      background: var(--card-bg); border-radius: 32px; padding: 32px; margin-bottom: 20px;
-      box-shadow: 0 12px 35px var(--shadow); border: 3px solid rgba(255, 255, 255, 0.9);
+    @keyframes float-rotate {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(20px, -20px) rotate(180deg); }
+      100% { transform: translate(0, 0) rotate(360deg); }
     }
-    .card-title {
-      font-family: 'ZCOOL KuaiLe', cursive; font-size: 34px; color: var(--accent);
-      margin-bottom: 18px; display: flex; align-items: center; gap: 12px;
+    .b1 { top: 100px; left: 50px; width: 100px; height: 100px; background: #FFAB91; clip-path: polygon(50% 0%, 0% 100%, 100% 100%); } /* 三角形 */
+    .b2 { bottom: 300px; right: 80px; width: 120px; height: 120px; background: #81C784; border-radius: 50%; } /* 圆形 */
+    .b3 { top: 400px; right: 50px; width: 80px; height: 80px; background: #9575CD; } /* 正方形 */
+
+    /* 装饰：彩虹 */
+    .rainbow-arch {
+      position: absolute;
+      width: 600px;
+      height: 300px;
+      border-radius: 300px 300px 0 0;
+      border: 40px solid rgba(255, 255, 255, 0.4);
+      top: 150px;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 0 40px rgba(178, 235, 242, 0.4);
     }
-    .card-icon {
-      width: 48px; height: 48px; background: linear-gradient(135deg, var(--accent), var(--accent-light));
-      border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; color: white;
+
+    /* 标题定制 */
+    h1.main-title { color: #00838F; }
+    .book-info { color: #0097A7; border: 2px dashed #00BCD4; background: #fff; }
+
+    /* 积木布局 */
+    .blocks-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      padding: 20px;
     }
-    .feature-list { list-style: none; }
-    .feature-item {
-      display: flex; align-items: flex-start; gap: 14px; margin-bottom: 14px;
-      font-size: 24px; color: var(--text-primary); line-height: 1.6;
+
+    /* 积木卡片 */
+    .block-card {
+      padding: 30px;
+      border-radius: 20px;
+      position: relative;
+      box-shadow: 5px 5px 0 rgba(0,0,0,0.1);
+      border: 4px solid white;
     }
-    .feature-bullet {
-      width: 28px; height: 28px; min-width: 28px; background: linear-gradient(135deg, var(--accent-light), var(--accent));
-      border-radius: 50%; display: flex; align-items: center; justify-content: center;
-      color: white; font-size: 14px; font-weight: bold; margin-top: 3px;
+
+    /* 积木样式变化 */
+    .block-card.large {
+      grid-column: span 2;
+      background: #E0F7FA;
+      border-color: #4DD0E1;
     }
-    .tip-box {
-      background: linear-gradient(135deg, rgba(0, 131, 143, 0.08), rgba(38, 198, 218, 0.08));
-      border-radius: 22px; padding: 25px; border-left: 6px solid var(--accent); margin-top: 15px;
+    .block-card.medium {
+      background: #FFECB3;
+      border-color: #FFCA28;
     }
-    .tip-label { font-weight: 700; color: var(--accent); font-size: 24px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
-    .tip-text { font-size: 23px; color: var(--text-secondary); line-height: 1.65; }
-    .footer { margin-top: auto; text-align: center; padding-top: 20px; }
-    .source { font-size: 22px; color: var(--text-secondary); opacity: 0.8; }
-    .page-num {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 52px; height: 52px; background: var(--accent); color: white;
-      font-size: 24px; font-weight: 700; border-radius: 50%; margin-top: 12px;
+    .block-card.small {
+      background: #F8BBD9;
+      border-color: #F06292;
     }
+    .block-card.full-width {
+      grid-column: span 2;
+      background: #C8E6C9;
+      border-color: #81C784;
+    }
+
+    /* 积木凸起装饰 (Studs) */
+    .block-card::before {
+      content: '';
+      position: absolute;
+      top: -15px;
+      left: 30px;
+      width: 60px;
+      height: 15px;
+      background: inherit;
+      border: 4px solid rgba(0,0,0,0.1);
+      border-bottom: none;
+      border-radius: 10px 10px 0 0;
+    }
+    .block-card.large::after {
+      content: '';
+      position: absolute;
+      top: -15px;
+      right: 30px;
+      width: 60px;
+      height: 15px;
+      background: inherit;
+      border: 4px solid rgba(0,0,0,0.1);
+      border-bottom: none;
+      border-radius: 10px 10px 0 0;
+    }
+
+    /* 标题定制 */
+    h1.main-title { color: #00838F; }
+    .book-info { color: #0097A7; border: 2px dashed #00BCD4; background: #fff; }
+    .card-title { font-weight: bold; margin-bottom: 20px; }
+
+    /* 列表定制 */
+    ul.cute-list li:nth-child(1)::before { content: '🧠'; }
+    ul.cute-list li:nth-child(2)::before { content: '🖍️'; }
+    ul.cute-list li:nth-child(3)::before { content: '⚠️'; }
+    ul.cute-list li:nth-child(4)::before { content: '👏'; }
+
+    /* 玩具网格 - 嵌入在卡片内 */
+    .toy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 10px;
+    }
+    .toy-item {
+      background: white;
+      padding: 15px;
+      border-radius: 15px;
+      text-align: center;
+      color: #006064;
+      font-size: 24px;
+      border: 2px solid #B2EBF2;
+    }
+    .toy-icon { font-size: 40px; display: block; margin-bottom: 5px; }
+
+    /* 提示框定制 - 不再需要单独的类，集成到积木中 */
   </style>
 </head>
 <body>
-  <div class="block block-1"></div>
-  <div class="block block-2"></div>
-  <div class="block block-3"></div>
-  <div class="crayon crayon-1"></div>
-  <div class="crayon crayon-2"></div>
-  <div class="crayon crayon-3"></div>
-  <span class="note note-1">♪</span>
-  <span class="note note-2">♫</span>
-  <span class="note note-3">♪</span>
-  <div class="rainbow"></div>
-
-  <div class="container">
-    <header class="header">
-      <div class="chapter-badge">第14章</div>
-      <h1 class="title">早教建议</h1>
-      <p class="subtitle">玩耍与语言发展引导</p>
-    </header>
-
-    <div class="divider">
-      <div class="divider-line"></div>
-      <span class="divider-icon">🧸</span>
-      <div class="divider-line"></div>
+  <div class="poster-container">
+    <div class="poster-bg">
+      <div class="block b1"></div>
+      <div class="block b2"></div>
+      <div class="block b3"></div>
+      <div class="rainbow-arch"></div>
     </div>
 
-    <div class="content-card">
-      <h2 class="card-title"><span class="card-icon">🎯</span>适合1岁宝宝的玩具</h2>
-      <ul class="feature-list">
-        <li class="feature-item"><span class="feature-bullet">🏃</span><span>运动类：球、推拉车、摇马、秋千、滑梯</span></li>
-        <li class="feature-item"><span class="feature-bullet">🧩</span><span>精细类：拼图、形状配对、钓鱼玩具</span></li>
-        <li class="feature-item"><span class="feature-bullet">🎨</span><span>创造类：积木、叠叠乐、蜡笔、橡皮泥</span></li>
-        <li class="feature-item"><span class="feature-bullet">🥁</span><span>敲打类：小鼓、沙锤、玩具琴</span></li>
-        <li class="feature-item"><span class="feature-bullet">🚗</span><span>生活类：汽车模型、厨房玩具、清洁工具</span></li>
-      </ul>
-    </div>
+    <div class="content-layer">
+      <header style="text-align: center; margin-bottom: 60px;">
+        <div class="book-info">《崔玉涛育儿百科》 12 ~ 14 个月</div>
+        <h1 class="main-title">寓教于乐</h1>
+        <div style="font-size: 32px; color: var(--text); font-family: 'ZCOOL XiaoWei', serif;">
+          玩耍是最好的学习 🎨
+        </div>
+      </header>
 
-    <div class="content-card">
-      <h2 class="card-title"><span class="card-icon">✏️</span>鼓励涂鸦</h2>
-      <ul class="feature-list">
-        <li class="feature-item"><span class="feature-bullet">✓</span><span>锻炼精细运动，培养手眼协调</span></li>
-        <li class="feature-item"><span class="feature-bullet">✓</span><span>提供易抓握蜡笔，不要用尖笔</span></li>
-        <li class="feature-item"><span class="feature-bullet">✓</span><span>即使作品"惨不忍睹"也要鼓励</span></li>
-      </ul>
-    </div>
+      <div class="blocks-container">
+        <!-- 必选玩具清单 (Large) -->
+        <div class="block-card large">
+          <h2 class="card-title" style="color: #0097A7;">
+            <span>🧸</span> 必选玩具清单
+          </h2>
+          <div class="toy-grid body-text">
+            <div class="toy-item">
+              <span class="toy-icon">🏃</span>
+              <strong>运动类</strong><br>球、推拉车
+            </div>
+            <div class="toy-item">
+              <span class="toy-icon">🧩</span>
+              <strong>精细类</strong><br>积木、拼图
+            </div>
+            <div class="toy-item">
+              <span class="toy-icon">🎨</span>
+              <strong>创造类</strong><br>蜡笔、橡皮泥
+            </div>
+            <div class="toy-item">
+              <span class="toy-icon">🥁</span>
+              <strong>敲打类</strong><br>小鼓、琴
+            </div>
+          </div>
+        </div>
 
-    <div class="content-card">
-      <h2 class="card-title"><span class="card-icon">💬</span>引导说话</h2>
-      <ul class="feature-list">
-        <li class="feature-item"><span class="feature-bullet">1</span><span>不间断语言刺激，示范和重复</span></li>
-        <li class="feature-item"><span class="feature-bullet">2</span><span>宝宝用手势提需求时，用语言"翻译"</span></li>
-        <li class="feature-item"><span class="feature-bullet">3</span><span>放慢语速，简单直接地表达</span></li>
-      </ul>
-    </div>
+        <!-- 涂鸦建议 (Medium) -->
+        <div class="block-card medium" style="grid-column: span 2;">
+          <h2 class="card-title" style="color: #F57F17;">
+            <span>✏️</span> 涂鸦的魔力
+          </h2>
+          <ul class="cute-list body-text">
+            <li>锻炼手眼协调，激发想象力</li>
+            <li><strong>工具选择：</strong>选粗一点、易抓握的蜡笔</li>
+            <li><strong>安全提示：</strong>看护好宝宝，别把笔放嘴里</li>
+            <li>哪怕画得乱七八糟，也要<strong>用力夸奖！</strong></li>
+          </ul>
+        </div>
 
-    <div class="tip-box">
-      <div class="tip-label">💡 玩耍的好处</div>
-      <p class="tip-text">认识世界、发展运动能力、锻炼语言、培养创造力和想象力、收获自信和成就感。</p>
-    </div>
+        <!-- 提示框 (Full Width, renamed style) -->
+        <div class="block-card full-width">
+          <div style="font-size: 32px; color: #1B5E20; margin-bottom: 15px; font-weight: bold;">💡 语言启蒙</div>
+          <p class="body-text" style="color: #1B5E20;">
+            当宝宝用手势提要求时，爸妈要当**"超级翻译机"**，把他的动作翻译成语言说出来，帮他建立词汇联系。
+          </p>
+        </div>
+      </div>
 
-    <footer class="footer">
-      <p class="source">《崔玉涛育儿百科》</p>
-      <div class="page-num">6</div>
-    </footer>
+      <footer class="poster-footer">
+        <p>第 14 章 · 早教建议</p>
+      </footer>
+    </div>
   </div>
 </body>
 </html>

@@ -2,156 +2,190 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=1080, height=1920">
+  <meta name="viewport" content="width=1080">
   <title>体检指南 - 12~14个月</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/base.css">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
-      --bg-gradient-1: #E3F2FD;
-      --bg-gradient-2: #BBDEFB;
-      --bg-gradient-3: #90CAF9;
-      --accent: #1976D2;
-      --accent-light: #42A5F5;
-      --text-primary: #1A237E;
-      --text-secondary: #3949AB;
-      --card-bg: rgba(255, 255, 255, 0.9);
-      --shadow: rgba(25, 118, 210, 0.2);
+      --primary: #42A5F5;
+      --secondary: #90CAF9;
+      --accent: #E3F2FD;
+      --text: #1565C0;
     }
-    body {
-      width: 1080px; height: 1920px;
-      font-family: 'Noto Sans SC', sans-serif;
-      background: linear-gradient(160deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 50%, var(--bg-gradient-3) 100%);
-      position: relative; overflow: hidden;
+
+    /* 医疗蓝风格 - 清爽专业 */
+    .poster-bg {
+      background: #E3F2FD;
+      background-image:
+        linear-gradient(#BBDEFB 2px, transparent 2px),
+        linear-gradient(90deg, #BBDEFB 2px, transparent 2px);
+      background-size: 40px 40px;
     }
-    /* 装饰 - 十字医疗符号 */
-    .cross { position: absolute; }
-    .cross::before, .cross::after {
-      content: ''; position: absolute; background: rgba(25, 118, 210, 0.15); border-radius: 8px;
+
+    /* 装饰：背景心电图波纹 */
+    .ecg-line {
+      position: absolute;
+      width: 100%;
+      height: 200px;
+      top: 50%;
+      opacity: 0.2;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 100" fill="none" stroke="%231565C0" stroke-width="2"><path d="M0,50 L50,50 L70,10 L90,90 L110,50 L500,50"/></svg>');
+      background-repeat: repeat-x;
     }
-    .cross::before { width: 20px; height: 60px; left: 50%; transform: translateX(-50%); }
-    .cross::after { width: 60px; height: 20px; top: 50%; transform: translateY(-50%); }
-    .cross-1 { top: 150px; right: 100px; transform: scale(1.2) rotate(15deg); }
-    .cross-2 { top: 800px; left: 60px; transform: scale(0.9) rotate(-10deg); }
-    .cross-3 { bottom: 300px; right: 80px; transform: scale(1) rotate(5deg); }
-    /* 装饰 - 圆圈 */
-    .bubble { position: absolute; border-radius: 50%; border: 4px solid rgba(25, 118, 210, 0.2); }
-    .bubble-1 { width: 120px; height: 120px; top: 400px; left: -30px; }
-    .bubble-2 { width: 80px; height: 80px; top: 600px; right: 50px; background: rgba(255, 255, 255, 0.3); }
-    .bubble-3 { width: 150px; height: 150px; bottom: 150px; left: 80px; }
-    /* 装饰 - 波浪 */
-    .wave { position: absolute; bottom: 0; left: 0; width: 100%; height: 200px; overflow: hidden; }
-    .wave svg { position: absolute; bottom: 0; }
-    /* 内容 */
-    .container { width: 100%; height: 100%; padding: 80px 60px; display: flex; flex-direction: column; position: relative; z-index: 10; }
-    .header { text-align: center; margin-bottom: 40px; }
-    .chapter-badge {
-      display: inline-block; background: linear-gradient(135deg, var(--accent), var(--accent-light));
-      color: white; font-size: 28px; font-weight: 700; padding: 12px 40px; border-radius: 50px;
-      margin-bottom: 25px; box-shadow: 0 8px 25px var(--shadow);
+
+    /* 装饰：医疗十字 */
+    .plus-icon {
+      position: absolute;
+      color: rgba(255, 255, 255, 0.8);
+      font-weight: bold;
+      font-size: 100px;
+      animation: float 6s ease-in-out infinite;
+      text-shadow: 0 0 10px #90CAF9;
     }
-    .title { font-family: 'ZCOOL KuaiLe', cursive; font-size: 68px; color: var(--text-primary); margin-bottom: 15px; }
-    .subtitle { font-size: 32px; color: var(--text-secondary); font-weight: 500; }
-    .divider { display: flex; align-items: center; justify-content: center; gap: 20px; margin: 35px 0; }
-    .divider-line { width: 100px; height: 4px; background: linear-gradient(90deg, transparent, var(--accent), transparent); border-radius: 2px; }
-    .divider-icon { font-size: 36px; }
-    .content-card {
-      background: var(--card-bg); border-radius: 35px; padding: 40px; margin-bottom: 25px;
-      box-shadow: 0 12px 35px var(--shadow); border: 3px solid rgba(255, 255, 255, 0.9);
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+    .p1 { top: 100px; right: 80px; font-size: 150px; color: rgba(66, 165, 245, 0.3); }
+    .p2 { bottom: 300px; left: 60px; font-size: 80px; color: rgba(66, 165, 245, 0.3); animation-delay: 2s; }
+
+    /* 标题定制 */
+    h1.main-title {
+      color: #0D47A1;
+      border-bottom: 4px solid #1976D2;
+      display: inline-block;
+      padding-bottom: 10px;
     }
-    .card-title {
-      font-family: 'ZCOOL KuaiLe', cursive; font-size: 38px; color: var(--accent);
-      margin-bottom: 25px; display: flex; align-items: center; gap: 12px;
+    .book-info { color: var(--primary); background: rgba(255,255,255,0.9); border: 1px solid #90CAF9; }
+
+    /* 仪表盘网格布局 */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(21, 101, 192, 0.1);
+      border: 1px solid #BBDEFB;
     }
-    .card-icon {
-      width: 55px; height: 55px; background: linear-gradient(135deg, var(--accent), var(--accent-light));
-      border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; color: white;
+
+    /* 模拟文件夹标签 */
+    .dashboard-grid::before {
+      content: '';
+      position: absolute;
+      top: -15px;
+      left: 50px;
+      width: 150px;
+      height: 30px;
+      background: #1976D2;
+      border-radius: 10px 10px 0 0;
     }
-    .feature-list { list-style: none; }
-    .feature-item {
-      display: flex; align-items: flex-start; gap: 18px; margin-bottom: 20px;
-      font-size: 28px; color: var(--text-primary); line-height: 1.6;
+
+    /* 内部卡片 */
+    .chart-panel {
+      background: #F5FBFD;
+      border: 2px solid #E1F5FE;
+      border-radius: 15px;
+      padding: 25px;
     }
-    .feature-bullet {
-      width: 32px; height: 32px; min-width: 32px; background: linear-gradient(135deg, var(--accent-light), var(--accent));
-      border-radius: 50%; display: flex; align-items: center; justify-content: center;
-      color: white; font-size: 18px; font-weight: bold; margin-top: 5px;
+
+    .chart-title {
+      color: #0277BD;
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      border-bottom: 2px dashed #B3E5FC;
+      padding-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
-    .tip-box {
-      background: linear-gradient(135deg, rgba(25, 118, 210, 0.1), rgba(66, 165, 245, 0.1));
-      border-radius: 25px; padding: 30px; border-left: 6px solid var(--accent); margin-top: 20px;
+
+    /* 列表定制 */
+    ul.cute-list li::before {
+      content: '✔';
+      color: #039BE5;
+      font-weight: bold;
+      top: 5px;
     }
-    .tip-label { font-weight: 700; color: var(--accent); font-size: 26px; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
-    .tip-text { font-size: 26px; color: var(--text-secondary); line-height: 1.7; }
-    .footer { margin-top: auto; text-align: center; padding-top: 30px; }
-    .source { font-size: 24px; color: var(--text-secondary); opacity: 0.8; }
-    .page-num {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 55px; height: 55px; background: var(--accent); color: white;
-      font-size: 26px; font-weight: 700; border-radius: 50%; margin-top: 15px;
+
+    /* 重点列表 */
+    .check-list li:nth-child(1)::before { content: '📔'; }
+    .check-list li:nth-child(2)::before { content: '📝'; }
+    .check-list li:nth-child(3)::before { content: '👕'; }
+    .check-list li:nth-child(4)::before { content: '❓'; }
+
+    /* 检查项目列表 */
+    .exam-list li:nth-child(1)::before { content: '📏'; }
+    .exam-list li:nth-child(2)::before { content: '🧠'; }
+    .exam-list li:nth-child(3)::before { content: '🫁'; }
+    .exam-list li:nth-child(4)::before { content: '🦷'; }
+
+    /* 底部医生卡片 */
+    .doctor-note {
+      background: #E1F5FE;
+      border-left: 10px solid #039BE5;
+      padding: 30px;
+      margin-top: 30px;
+      border-radius: 0 20px 20px 0;
+      box-shadow: 5px 5px 15px rgba(0,0,0,0.05);
     }
   </style>
 </head>
 <body>
-  <div class="cross cross-1"></div>
-  <div class="cross cross-2"></div>
-  <div class="cross cross-3"></div>
-  <div class="bubble bubble-1"></div>
-  <div class="bubble bubble-2"></div>
-  <div class="bubble bubble-3"></div>
-  <div class="wave">
-    <svg viewBox="0 0 1080 200" preserveAspectRatio="none" style="width: 100%; height: 100%;">
-      <path d="M0,100 C200,150 400,50 540,100 C680,150 880,50 1080,100 L1080,200 L0,200 Z" fill="rgba(25, 118, 210, 0.1)"/>
-      <path d="M0,120 C250,170 450,70 540,120 C630,170 830,70 1080,120 L1080,200 L0,200 Z" fill="rgba(25, 118, 210, 0.08)"/>
-    </svg>
-  </div>
-
-  <div class="container">
-    <header class="header">
-      <div class="chapter-badge">第14章</div>
-      <h1 class="title">宝宝1岁体检</h1>
-      <p class="subtitle">健康检查要点与准备</p>
-    </header>
-
-    <div class="divider">
-      <div class="divider-line"></div>
-      <span class="divider-icon">🏥</span>
-      <div class="divider-line"></div>
+  <div class="poster-container">
+    <div class="poster-bg">
+      <div class="ecg-line"></div>
+      <div class="plus-icon p1">+</div>
+      <div class="plus-icon p2">+</div>
     </div>
 
-    <div class="content-card">
-      <h2 class="card-title"><span class="card-icon">📋</span>体检前准备</h2>
-      <ul class="feature-list">
-        <li class="feature-item"><span class="feature-bullet">1</span><span>准备前几次体检结果，方便医生评估</span></li>
-        <li class="feature-item"><span class="feature-bullet">2</span><span>总结宝宝运动、语言、情绪、认知发育情况</span></li>
-        <li class="feature-item"><span class="feature-bullet">3</span><span>整理饮食、出牙、作息情况</span></li>
-        <li class="feature-item"><span class="feature-bullet">4</span><span>给宝宝穿易于穿脱的衣服</span></li>
-        <li class="feature-item"><span class="feature-bullet">5</span><span>梳理养育过程中的各种疑惑</span></li>
-      </ul>
-    </div>
+    <div class="content-layer">
+      <header style="text-align: center; margin-bottom: 60px;">
+        <div class="book-info">《崔玉涛育儿百科》 12 ~ 14 个月</div>
+        <h1 class="main-title">宝宝1岁体检指南</h1>
+        <div style="font-size: 32px; color: var(--text); font-family: 'ZCOOL XiaoWei', serif;">
+          定期体检，守护健康成长 🛡️
+        </div>
+      </header>
 
-    <div class="content-card">
-      <h2 class="card-title"><span class="card-icon">🩺</span>常规体检项目</h2>
-      <ul class="feature-list">
-        <li class="feature-item"><span class="feature-bullet">●</span><span>身长、体重、头围等发育指标</span></li>
-        <li class="feature-item"><span class="feature-bullet">●</span><span>喂养及作息情况询问</span></li>
-        <li class="feature-item"><span class="feature-bullet">●</span><span>视听觉、智力、身体发育评估</span></li>
-        <li class="feature-item"><span class="feature-bullet">●</span><span>心肺功能、血常规检查</span></li>
-        <li class="feature-item"><span class="feature-bullet">●</span><span>口腔、视力、外科检查</span></li>
-      </ul>
-    </div>
+      <div class="dashboard-grid" style="position: relative;">
+        <!-- Card 1 -->
+        <div class="chart-panel">
+          <div class="chart-title">
+            <span>📋</span> 体检前家长准备
+          </div>
+          <ul class="cute-list body-text check-list">
+            <li>带上前几次的体检本，方便对比数据</li>
+            <li>在家先总结宝宝的吃、睡、玩情况</li>
+            <li>给宝宝穿容易穿脱的分体衣服</li>
+            <li>提前梳理好想问医生的问题</li>
+          </ul>
+        </div>
 
-    <div class="tip-box">
-      <div class="tip-label">💡 温馨提示</div>
-      <p class="tip-text">建议直接养育人陪同宝宝体检，以便向医生提供全面真实的情况。</p>
-    </div>
+        <!-- Card 2 -->
+        <div class="chart-panel">
+          <div class="chart-title">
+            <span>🔍</span> 重点检查项目
+          </div>
+          <ul class="cute-list body-text exam-list">
+            <li><strong>身体发育：</strong>身高、体重、头围达标了吗？</li>
+            <li><strong>能力评估：</strong>视听觉、智力、大运动发展</li>
+            <li><strong>专项检查：</strong>心肺听诊、血常规查贫血</li>
+            <li><strong>外科检查：</strong>眼睛、耳朵、生殖器、牙齿</li>
+          </ul>
+        </div>
+      </div>
 
-    <footer class="footer">
-      <p class="source">《崔玉涛育儿百科》</p>
-      <div class="page-num">2</div>
-    </footer>
+      <div class="doctor-note">
+        <div class="tip-title" style="color: #0277BD; margin-bottom: 10px;">💡 医生建议</div>
+        <p class="body-text" style="color: #01579B;">
+          建议由最了解宝宝日常情况的养育人（如妈妈或奶奶）陪同体检，这样能提供最准确的信息。
+        </p>
+      </div>
+
+      <footer class="poster-footer">
+        <p>第 14 章 · 体检指南</p>
+      </footer>
+    </div>
   </div>
 </body>
 </html>

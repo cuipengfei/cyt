@@ -2,155 +2,226 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=1080, height=1920">
+  <meta name="viewport" content="width=1080">
   <title>日常护理 - 12~14个月</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/base.css">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
-      --bg-gradient-1: #F3E5F5;
-      --bg-gradient-2: #E1BEE7;
-      --bg-gradient-3: #CE93D8;
-      --accent: #7B1FA2;
-      --accent-light: #AB47BC;
-      --text-primary: #4A148C;
-      --text-secondary: #6A1B9A;
-      --card-bg: rgba(255, 255, 255, 0.92);
-      --shadow: rgba(123, 31, 162, 0.2);
+      --primary: #7B1FA2;
+      --secondary: #E1BEE7;
+      --accent: #F3E5F5;
+      --text: #4A148C;
     }
-    body {
-      width: 1080px; height: 1920px;
-      font-family: 'Noto Sans SC', sans-serif;
-      background: linear-gradient(145deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 50%, var(--bg-gradient-3) 100%);
-      position: relative; overflow: hidden;
+
+    /* 梦幻紫色 - 睡眠主题 */
+    .poster-bg {
+      background: radial-gradient(circle at top right, #E1BEE7 0%, #D1C4E9 40%, #B39DDB 100%);
     }
-    /* 装饰 - 月亮和星星 */
-    .moon { position: absolute; width: 100px; height: 100px; border-radius: 50%; background: rgba(255, 236, 179, 0.5); top: 100px; right: 100px; box-shadow: inset -15px -10px 0 rgba(255, 224, 130, 0.8); }
-    .star-shape { position: absolute; color: rgba(255, 215, 0, 0.4); font-size: 30px; }
-    .star-1 { top: 80px; right: 230px; }
-    .star-2 { top: 180px; right: 60px; font-size: 20px; }
-    .star-3 { top: 220px; right: 250px; font-size: 25px; }
-    /* 装饰 - 泡泡 */
-    .bubble { position: absolute; border-radius: 50%; background: linear-gradient(135deg, rgba(255,255,255,0.4), rgba(206,147,216,0.2)); }
-    .bubble-1 { width: 80px; height: 80px; top: 450px; left: 50px; }
-    .bubble-2 { width: 50px; height: 50px; top: 600px; left: 120px; }
-    .bubble-3 { width: 100px; height: 100px; bottom: 300px; right: 60px; }
-    .bubble-4 { width: 60px; height: 60px; bottom: 400px; right: 150px; }
-    /* 装饰 - Z字符（睡眠） */
-    .zzz { position: absolute; font-family: 'ZCOOL KuaiLe', cursive; color: rgba(123, 31, 162, 0.15); }
-    .zzz-1 { top: 350px; right: 80px; font-size: 60px; }
-    .zzz-2 { top: 380px; right: 140px; font-size: 45px; }
-    .zzz-3 { top: 400px; right: 180px; font-size: 35px; }
-    /* 内容 */
-    .container { width: 100%; height: 100%; padding: 80px 60px; display: flex; flex-direction: column; position: relative; z-index: 10; }
-    .header { text-align: center; margin-bottom: 40px; }
-    .chapter-badge {
-      display: inline-block; background: linear-gradient(135deg, var(--accent), var(--accent-light));
-      color: white; font-size: 28px; font-weight: 700; padding: 12px 40px; border-radius: 50px;
-      margin-bottom: 25px; box-shadow: 0 8px 25px var(--shadow);
+
+    /* 装饰：星空 */
+    .stars {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image: radial-gradient(#FFF 1px, transparent 1px);
+      background-size: 50px 50px;
+      opacity: 0.5;
     }
-    .title { font-family: 'ZCOOL KuaiLe', cursive; font-size: 68px; color: var(--text-primary); margin-bottom: 15px; }
-    .subtitle { font-size: 32px; color: var(--text-secondary); font-weight: 500; }
-    .divider { display: flex; align-items: center; justify-content: center; gap: 20px; margin: 35px 0; }
-    .divider-line { width: 100px; height: 4px; background: linear-gradient(90deg, transparent, var(--accent), transparent); border-radius: 2px; }
-    .divider-icon { font-size: 40px; }
-    .content-card {
-      background: var(--card-bg); border-radius: 35px; padding: 40px; margin-bottom: 25px;
-      box-shadow: 0 12px 35px var(--shadow); border: 3px solid rgba(255, 255, 255, 0.9);
+
+    /* 装饰：月亮摇篮 */
+    .moon-cradle {
+      position: absolute;
+      top: 100px;
+      right: 50px;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      box-shadow: -30px 10px 0 0 #FFD700;
+      transform: rotate(-15deg);
+      animation: swing 4s ease-in-out infinite alternate;
     }
-    .card-title {
-      font-family: 'ZCOOL KuaiLe', cursive; font-size: 38px; color: var(--accent);
-      margin-bottom: 22px; display: flex; align-items: center; gap: 12px;
+    @keyframes swing { 0% { transform: rotate(-20deg); } 100% { transform: rotate(-10deg); } }
+
+    /* 装饰：云朵床 */
+    .cloud-bed {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 300px;
+      background: white;
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+      opacity: 0.3;
     }
-    .card-icon {
-      width: 52px; height: 52px; background: linear-gradient(135deg, var(--accent), var(--accent-light));
-      border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; color: white;
+
+    /* 标题定制 */
+    h1.main-title { color: #4A148C; text-shadow: 0 0 20px rgba(255,255,255,0.8); }
+    .book-info { color: #6A1B9A; background: rgba(255,255,255,0.6); }
+
+    /* 云朵布局 */
+    .cloud-container {
+      display: flex;
+      flex-direction: column;
+      gap: 60px;
+      padding: 20px;
     }
-    .feature-list { list-style: none; }
-    .feature-item {
-      display: flex; align-items: flex-start; gap: 16px; margin-bottom: 18px;
-      font-size: 26px; color: var(--text-primary); line-height: 1.65;
+
+    /* 云朵卡片 */
+    .cloud-card {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 40px;
+      position: relative;
+      box-shadow: 0 15px 35px rgba(74, 20, 140, 0.15);
+      backdrop-filter: blur(5px);
     }
-    .feature-bullet {
-      width: 30px; height: 30px; min-width: 30px; background: linear-gradient(135deg, var(--accent-light), var(--accent));
-      border-radius: 50%; display: flex; align-items: center; justify-content: center;
-      color: white; font-size: 16px; font-weight: bold; margin-top: 4px;
+
+    /* 形状变化 */
+    .cloud-card:nth-child(1) {
+      border-radius: 40px 100px 40px 100px;
+      align-self: flex-start;
+      width: 90%;
+      margin-left: 20px;
     }
-    .card-text { font-size: 26px; color: var(--text-primary); line-height: 1.7; }
+    .cloud-card:nth-child(2) {
+      border-radius: 100px 40px 100px 40px;
+      align-self: flex-end;
+      width: 85%;
+      margin-right: 20px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    /* 装饰小元素 */
+    .cloud-card::before {
+      content: '✨';
+      position: absolute;
+      top: -20px;
+      right: 40px;
+      font-size: 40px;
+      animation: twinkle 3s infinite;
+    }
+    @keyframes twinkle { 0%, 100% { opacity: 0.5; transform: scale(1); } 50% { opacity: 1; transform: scale(1.2); } }
+
+    /* 列表定制 */
+    ul.cute-list li:nth-child(1)::before { content: '😬'; }
+    ul.cute-list li:nth-child(2)::before { content: '🎁'; }
+    ul.cute-list li:nth-child(3)::before { content: '👨‍👩‍👧'; }
+
+    /* 时间表样式 - 改为钟表盘风格 */
+    .clock-face {
+      position: relative;
+      width: 100%;
+      border-radius: 30px;
+      background: #F3E5F5;
+      padding: 20px;
+      margin-top: 20px;
+    }
+    .schedule-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+      background: white;
+      padding: 15px;
+      border-radius: 50px;
+    }
+    .time-icon {
+      font-size: 40px;
+      margin-right: 20px;
+      background: #E1BEE7;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .time-text {
+      display: flex;
+      flex-direction: column;
+    }
+    .time-label { font-size: 24px; color: #7B1FA2; font-weight: bold; }
+    .time-value { font-size: 28px; color: #4A148C; }
+
+    /* 提示框定制 - 浮云风格 */
     .tip-box {
-      background: linear-gradient(135deg, rgba(123, 31, 162, 0.08), rgba(171, 71, 188, 0.08));
-      border-radius: 25px; padding: 28px; border-left: 6px solid var(--accent); margin-top: 20px;
-    }
-    .tip-label { font-weight: 700; color: var(--accent); font-size: 26px; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
-    .tip-text { font-size: 24px; color: var(--text-secondary); line-height: 1.7; }
-    .footer { margin-top: auto; text-align: center; padding-top: 25px; }
-    .source { font-size: 24px; color: var(--text-secondary); opacity: 0.8; }
-    .page-num {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 55px; height: 55px; background: var(--accent); color: white;
-      font-size: 26px; font-weight: 700; border-radius: 50%; margin-top: 15px;
+      background: #EDE7F6;
+      border: none;
+      border-radius: 50px;
+      padding: 40px;
+      margin-top: 40px;
+      position: relative;
+      box-shadow: inset 0 0 20px rgba(123, 31, 162, 0.1);
+      width: 90%;
+      align-self: center;
     }
   </style>
 </head>
 <body>
-  <div class="moon"></div>
-  <span class="star-shape star-1">✦</span>
-  <span class="star-shape star-2">✦</span>
-  <span class="star-shape star-3">✦</span>
-  <div class="bubble bubble-1"></div>
-  <div class="bubble bubble-2"></div>
-  <div class="bubble bubble-3"></div>
-  <div class="bubble bubble-4"></div>
-  <span class="zzz zzz-1">Z</span>
-  <span class="zzz zzz-2">Z</span>
-  <span class="zzz zzz-3">z</span>
-
-  <div class="container">
-    <header class="header">
-      <div class="chapter-badge">第14章</div>
-      <h1 class="title">日常护理</h1>
-      <p class="subtitle">睡眠与生活习惯培养</p>
-    </header>
-
-    <div class="divider">
-      <div class="divider-line"></div>
-      <span class="divider-icon">🌙</span>
-      <div class="divider-line"></div>
+  <div class="poster-container">
+    <div class="poster-bg">
+      <div class="stars"></div>
+      <div class="moon-cradle"></div>
+      <div class="cloud-bed"></div>
     </div>
 
-    <div class="content-card">
-      <h2 class="card-title"><span class="card-icon">😴</span>关注睡眠规律</h2>
-      <ul class="feature-list">
-        <li class="feature-item"><span class="feature-bullet">●</span><span>白天通常睡两觉：上午、下午各1小时左右</span></li>
-        <li class="feature-item"><span class="feature-bullet">●</span><span>有些宝宝只睡一觉，时长2~3小时</span></li>
-        <li class="feature-item"><span class="feature-bullet">●</span><span>培养规律作息：早上按时起床，晚上按时入睡</span></li>
-        <li class="feature-item"><span class="feature-bullet">●</span><span>白天让宝宝自由活动，适当增加运动量</span></li>
-        <li class="feature-item"><span class="feature-bullet">●</span><span>出现疲劳信号时及时哄睡（打哈欠、揉眼睛）</span></li>
-      </ul>
-    </div>
+    <div class="content-layer">
+      <header style="text-align: center; margin-bottom: 60px;">
+        <div class="book-info">《崔玉涛育儿百科》 12 ~ 14 个月</div>
+        <h1 class="main-title">乖宝宝，睡好觉</h1>
+        <div style="font-size: 32px; color: var(--text); font-family: 'ZCOOL XiaoWei', serif;">
+          日常护理与睡眠规律 🌙
+        </div>
+      </header>
 
-    <div class="content-card">
-      <h2 class="card-title"><span class="card-icon">🥛</span>习惯使用杯子</h2>
-      <p class="card-text" style="margin-bottom: 18px;">长时间使用奶瓶可能影响牙齿健康发育：</p>
-      <ul class="feature-list">
-        <li class="feature-item"><span class="feature-bullet">1</span><span>耐心引导，不要训斥失败的宝宝</span></li>
-        <li class="feature-item"><span class="feature-bullet">2</span><span>带宝宝选择自己喜欢的杯子</span></li>
-        <li class="feature-item"><span class="feature-bullet">3</span><span>爸爸妈妈多示范如何用杯子喝水</span></li>
-        <li class="feature-item"><span class="feature-bullet">4</span><span>奶瓶可以作为玩具保留</span></li>
-      </ul>
-    </div>
+      <div class="cloud-container">
+        <!-- Cloud 1 -->
+        <div class="cloud-card">
+          <h2 class="card-title" style="color: #7B1FA2;">
+            <span>🛌</span> 睡眠规律参考
+          </h2>
+          <div class="clock-face">
+            <div class="schedule-item">
+              <div class="time-icon">🌞</div>
+              <div class="time-text">
+                <span class="time-label">白天小睡</span>
+                <span class="time-value">1-2 次 (每次1-2小时)</span>
+              </div>
+            </div>
+            <div class="schedule-item">
+              <div class="time-icon">🌜</div>
+              <div class="time-text">
+                <span class="time-label">晚上睡眠</span>
+                <span class="time-value">整晚连续睡眠</span>
+              </div>
+            </div>
+          </div>
+          <p style="margin-top: 20px; font-size: 26px; color: #888; text-align: center;">
+            * 出现打哈欠、揉眼睛时，就要及时哄睡啦！
+          </p>
+        </div>
 
-    <div class="tip-box">
-      <div class="tip-label">💡 夜醒处理</div>
-      <p class="tip-text">宝宝半夜醒来，不要马上开灯或与他说话，尽量让他自己再次入睡，或轻拍帮助重新入睡。</p>
-    </div>
+        <!-- Cloud 2 -->
+        <div class="cloud-card">
+          <h2 class="card-title" style="color: #7B1FA2;">
+            <span>🍼</span> 告别奶瓶，拥抱杯子
+          </h2>
+          <ul class="cute-list body-text">
+            <li><strong>为什么要换？</strong>长期用奶瓶影响牙齿发育。</li>
+            <li><strong>怎么引导？</strong>带宝宝挑一个喜欢的杯子。</li>
+            <li><strong>榜样力量：</strong>爸妈多示范用杯子喝水。</li>
+          </ul>
+        </div>
 
-    <footer class="footer">
-      <p class="source">《崔玉涛育儿百科》</p>
-      <div class="page-num">5</div>
-    </footer>
+        <div class="tip-box">
+          <div class="tip-title" style="color: #6A1B9A;">💡 夜醒处理法则</div>
+          <p class="body-text" style="color: #4A148C;">
+            半夜醒来不要马上开灯或陪聊！<br>
+            先观察，轻拍安抚，尽量让他自己接觉，养成自主入睡的好习惯。
+          </p>
+        </div>
+      </div>
+
+      <footer class="poster-footer">
+        <p>第 14 章 · 日常护理</p>
+      </footer>
+    </div>
   </div>
 </body>
 </html>

@@ -2,175 +2,223 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=1080, height=1920">
+  <meta name="viewport" content="width=1080">
   <title>社交培养 - 12~14个月</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/base.css">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
-      --bg-gradient-1: #FFF8E1;
-      --bg-gradient-2: #FFE082;
-      --bg-gradient-3: #FFD54F;
-      --accent: #F9A825;
-      --accent-dark: #F57F17;
-      --text-primary: #E65100;
-      --text-secondary: #EF6C00;
-      --card-bg: rgba(255, 255, 255, 0.93);
-      --shadow: rgba(249, 168, 37, 0.25);
+      --primary: #F9A825;
+      --secondary: #FFD54F;
+      --accent: #FFF8E1;
+      --text: #EF6C00;
     }
-    body {
-      width: 1080px; height: 1920px;
-      font-family: 'Noto Sans SC', sans-serif;
-      background: linear-gradient(155deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 50%, var(--bg-gradient-3) 100%);
-      position: relative; overflow: hidden;
+
+    /* 温暖黄色 - 阳光社交主题 */
+    .poster-bg {
+      background: radial-gradient(circle at 50% 30%, #FFF8E1 0%, #FFECB3 50%, #FFD54F 100%);
     }
-    /* 装饰 - 小人图标 */
-    .person { position: absolute; opacity: 0.2; }
-    .person svg { width: 60px; height: 80px; fill: var(--accent-dark); }
-    .person-1 { top: 120px; right: 80px; }
-    .person-2 { top: 150px; right: 160px; }
-    .person-2 svg { width: 50px; height: 65px; }
-    .person-3 { bottom: 280px; left: 80px; }
-    /* 装饰 - 握手/连接线 */
-    .connection { position: absolute; width: 100px; height: 50px; border: 4px dashed rgba(249, 168, 37, 0.3); border-radius: 50%; border-bottom: none; }
-    .connection-1 { top: 100px; right: 115px; width: 80px; }
-    /* 装饰 - 太阳 */
-    .sun { position: absolute; width: 80px; height: 80px; background: rgba(255, 235, 59, 0.4); border-radius: 50%; top: 80px; left: 80px; }
-    .sun::before { content: ''; position: absolute; width: 100px; height: 100px; top: -10px; left: -10px; background: radial-gradient(circle, rgba(255, 235, 59, 0.2) 40%, transparent 70%); border-radius: 50%; }
-    /* 装饰 - 彩旗 */
-    .flag { position: absolute; }
-    .flag-line { width: 300px; height: 4px; background: rgba(249, 168, 37, 0.3); position: absolute; top: 250px; left: 50%; transform: translateX(-50%) rotate(-5deg); }
-    .flag-item { position: absolute; width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; top: 252px; }
-    .flag-item:nth-child(2) { border-top: 35px solid rgba(244, 67, 54, 0.3); left: calc(50% - 130px); }
-    .flag-item:nth-child(3) { border-top: 35px solid rgba(33, 150, 243, 0.3); left: calc(50% - 70px); }
-    .flag-item:nth-child(4) { border-top: 35px solid rgba(76, 175, 80, 0.3); left: calc(50% - 10px); }
-    .flag-item:nth-child(5) { border-top: 35px solid rgba(156, 39, 176, 0.3); left: calc(50% + 50px); }
-    .flag-item:nth-child(6) { border-top: 35px solid rgba(255, 152, 0, 0.3); left: calc(50% + 110px); }
-    /* 内容 */
-    .container { width: 100%; height: 100%; padding: 80px 60px; display: flex; flex-direction: column; position: relative; z-index: 10; }
-    .header { text-align: center; margin-bottom: 30px; }
-    .chapter-badge {
-      display: inline-block; background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      color: white; font-size: 28px; font-weight: 700; padding: 12px 40px; border-radius: 50px;
-      margin-bottom: 20px; box-shadow: 0 8px 25px var(--shadow);
+
+    /* 装饰：光芒四射 */
+    .sun-rays {
+      position: absolute;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1000px;
+      height: 1000px;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 255, 255, 0.4) 0deg 10deg,
+        transparent 10deg 20deg
+      );
+      border-radius: 50%;
+      animation: spin 60s linear infinite;
     }
-    .title { font-family: 'ZCOOL KuaiLe', cursive; font-size: 64px; color: var(--text-primary); margin-bottom: 12px; }
-    .subtitle { font-size: 28px; color: var(--text-secondary); font-weight: 500; }
-    .divider { display: flex; align-items: center; justify-content: center; gap: 20px; margin: 25px 0; }
-    .divider-line { width: 100px; height: 4px; background: linear-gradient(90deg, transparent, var(--accent), transparent); border-radius: 2px; }
-    .divider-icon { font-size: 34px; }
-    .content-card {
-      background: var(--card-bg); border-radius: 30px; padding: 30px; margin-bottom: 18px;
-      box-shadow: 0 12px 35px var(--shadow); border: 3px solid rgba(255, 255, 255, 0.9);
+    @keyframes spin { 100% { transform: translateX(-50%) rotate(360deg); } }
+
+    /* 装饰：手拉手小人 */
+    .people-chain {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 150px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="%23FFB300"><circle cx="50" cy="30" r="15"/><path d="M20,100 L20,60 Q20,50 50,50 Q80,50 80,60 L80,100"/></svg>');
+      background-repeat: repeat-x;
+      opacity: 0.3;
     }
+
+    /* 标题定制 */
+    h1.main-title { color: #E65100; text-shadow: 2px 2px 0px #FFD54F; }
+    .book-info { color: #F57F17; border: 2px solid #FFCA28; background: #fff; }
+
+    /* 相册布局 */
+    .album-container {
+      display: flex;
+      flex-direction: column;
+      gap: 50px;
+      padding: 20px;
+      align-items: center;
+    }
+
+    /* 照片卡片 */
+    .photo-card {
+      background: white;
+      padding: 20px 20px 50px 20px; /* Polaroid bottom padding */
+      width: 85%;
+      position: relative;
+      box-shadow: 5px 5px 15px rgba(0,0,0,0.15);
+      transition: transform 0.3s;
+      border: 1px solid #eee;
+    }
+
+    /* 随机旋转和胶带效果 */
+    .photo-card:nth-child(1) {
+      transform: rotate(-3deg);
+      z-index: 1;
+    }
+    .photo-card:nth-child(1)::before {
+      content: '';
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 120px;
+      height: 35px;
+      background: rgba(255, 255, 255, 0.4);
+      border-left: 1px dashed rgba(0,0,0,0.1);
+      border-right: 1px dashed rgba(0,0,0,0.1);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .photo-card:nth-child(2) {
+      transform: rotate(2deg);
+      z-index: 2;
+    }
+    .photo-card:nth-child(2)::before {
+      content: '';
+      position: absolute;
+      top: -15px;
+      right: 30%;
+      transform: rotate(4deg);
+      width: 120px;
+      height: 35px;
+      background: rgba(255, 255, 255, 0.4);
+      border-left: 1px dashed rgba(0,0,0,0.1);
+      border-right: 1px dashed rgba(0,0,0,0.1);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .photo-card:nth-child(3) {
+      transform: rotate(-1deg);
+      background: #FFFDE7; /* Post-it note color */
+      padding: 30px;
+      border-radius: 2px;
+    }
+    .photo-card:nth-child(3)::before {
+      content: ''; /* Pin instead of tape */
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      width: 20px;
+      height: 20px;
+      background: #F44336;
+      border-radius: 50%;
+      box-shadow: 2px 2px 2px rgba(0,0,0,0.2);
+    }
+
+    /* 内部照片区域 */
+    .photo-frame {
+      background: #FAFAFA;
+      border: 1px solid #eee;
+      padding: 20px;
+      box-shadow: inset 2px 2px 5px rgba(0,0,0,0.05);
+      margin-bottom: 20px;
+    }
+
+    /* 标题定制 */
+    h1.main-title { color: #E65100; text-shadow: 2px 2px 0px #FFD54F; }
+    .book-info { color: #F57F17; border: 2px solid #FFCA28; background: #fff; transform: rotate(-1deg); display: inline-block; padding: 5px 15px; }
     .card-title {
-      font-family: 'ZCOOL KuaiLe', cursive; font-size: 34px; color: var(--accent-dark);
-      margin-bottom: 18px; display: flex; align-items: center; gap: 12px;
+      font-family: 'Ma Shan Zheng', cursive;
+      font-size: 36px;
+      color: #E65100;
+      text-align: center;
+      margin-bottom: 20px;
     }
-    .card-icon {
-      width: 48px; height: 48px; background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; color: white;
-    }
-    .feature-list { list-style: none; }
-    .feature-item {
-      display: flex; align-items: flex-start; gap: 14px; margin-bottom: 14px;
-      font-size: 24px; color: var(--text-primary); line-height: 1.6;
-    }
-    .feature-bullet {
-      width: 28px; height: 28px; min-width: 28px; background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      border-radius: 50%; display: flex; align-items: center; justify-content: center;
-      color: white; font-size: 14px; font-weight: bold; margin-top: 3px;
-    }
-    .card-text { font-size: 24px; color: var(--text-primary); line-height: 1.65; }
-    .highlight { color: var(--accent-dark); font-weight: 600; }
-    .tip-box {
-      background: linear-gradient(135deg, rgba(249, 168, 37, 0.1), rgba(245, 127, 23, 0.1));
-      border-radius: 22px; padding: 25px; border-left: 6px solid var(--accent); margin-top: 12px;
-    }
-    .tip-label { font-weight: 700; color: var(--accent-dark); font-size: 24px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
-    .tip-text { font-size: 22px; color: var(--text-secondary); line-height: 1.65; }
-    .footer { margin-top: auto; text-align: center; padding-top: 18px; }
-    .source { font-size: 22px; color: var(--text-secondary); opacity: 0.8; }
-    .page-num {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 52px; height: 52px; background: var(--accent); color: white;
-      font-size: 24px; font-weight: 700; border-radius: 50%; margin-top: 12px;
-    }
+
+    /* 列表定制 */
+    ul.cute-list li:nth-child(1)::before { content: '🏠'; }
+    ul.cute-list li:nth-child(2)::before { content: '🎡'; }
+    ul.cute-list li:nth-child(3)::before { content: '🗣️'; }
+
+    ul.rule-list li:nth-child(1)::before { content: '🛒'; }
+    ul.rule-list li:nth-child(2)::before { content: '⚖️'; }
+    ul.rule-list li:nth-child(3)::before { content: '🔓'; }
+
+    /* 提示框 - 便利贴样式，已经合并到 photo-card:nth-child(3) */
   </style>
 </head>
 <body>
-  <div class="sun"></div>
-  <div class="person person-1"><svg viewBox="0 0 60 80"><circle cx="30" cy="15" r="12"/><path d="M30,30 L30,55 M15,40 L45,40 M30,55 L15,75 M30,55 L45,75"/></svg></div>
-  <div class="person person-2"><svg viewBox="0 0 60 80"><circle cx="30" cy="15" r="12"/><path d="M30,30 L30,55 M15,40 L45,40 M30,55 L15,75 M30,55 L45,75"/></svg></div>
-  <div class="person person-3"><svg viewBox="0 0 60 80"><circle cx="30" cy="15" r="12"/><path d="M30,30 L30,55 M15,40 L45,40 M30,55 L15,75 M30,55 L45,75"/></svg></div>
-  <div class="connection connection-1"></div>
-  <div class="flag">
-    <div class="flag-line"></div>
-    <div class="flag-item"></div>
-    <div class="flag-item"></div>
-    <div class="flag-item"></div>
-    <div class="flag-item"></div>
-    <div class="flag-item"></div>
-  </div>
-
-  <div class="container">
-    <header class="header">
-      <div class="chapter-badge">第14章</div>
-      <h1 class="title">社交与规则</h1>
-      <p class="subtitle">社交技能与规矩建立</p>
-    </header>
-
-    <div class="divider">
-      <div class="divider-line"></div>
-      <span class="divider-icon">🤝</span>
-      <div class="divider-line"></div>
+  <div class="poster-container">
+    <div class="poster-bg">
+      <div class="sun-rays"></div>
+      <div class="people-chain"></div>
     </div>
 
-    <div class="content-card">
-      <h2 class="card-title"><span class="card-icon">👫</span>社交问题应对</h2>
-      <p class="card-text" style="margin-bottom: 15px;"><span class="highlight">拒绝社交：</span>宝宝不会把一起玩的小朋友视为同伴是正常的。</p>
-      <ul class="feature-list">
-        <li class="feature-item"><span class="feature-bullet">●</span><span>先与家人互动，再与熟悉的小朋友接触</span></li>
-        <li class="feature-item"><span class="feature-bullet">●</span><span>家长示范如何与人交往</span></li>
-        <li class="feature-item"><span class="feature-bullet">●</span><span>不要操之过急，给予关爱与支持</span></li>
-      </ul>
-      <p class="card-text" style="margin: 15px 0;"><span class="highlight">打人行为：</span>多是好奇或不知道正确表达方式。</p>
-      <ul class="feature-list">
-        <li class="feature-item"><span class="feature-bullet">●</span><span>平静制止，弄清原因后示范正确做法</span></li>
-        <li class="feature-item"><span class="feature-bullet">●</span><span>不要以暴制暴</span></li>
-      </ul>
-    </div>
+    <div class="content-layer">
+      <header style="text-align: center; margin-bottom: 60px;">
+        <div class="book-info">《崔玉涛育儿百科》 12 ~ 14 个月</div>
+        <h1 class="main-title">我的社交初体验</h1>
+        <div style="font-size: 32px; color: var(--text); font-family: 'ZCOOL XiaoWei', serif;">
+          规则意识与社交萌芽 👫
+        </div>
+      </header>
 
-    <div class="content-card">
-      <h2 class="card-title"><span class="card-icon">📋</span>建立规则意识</h2>
-      <ul class="feature-list">
-        <li class="feature-item"><span class="feature-bullet">1</span><span>从熟悉的生活场景入手（超市付款、排队）</span></li>
-        <li class="feature-item"><span class="feature-bullet">2</span><span>循序渐进，避免过多限制引起抵触</span></li>
-        <li class="feature-item"><span class="feature-bullet">3</span><span>保证规则统一，家里和外面一致</span></li>
-        <li class="feature-item"><span class="feature-bullet">4</span><span>家庭成员执行标准要统一</span></li>
-      </ul>
-    </div>
+      <div class="album-container">
+        <!-- Photo 1 -->
+        <div class="photo-card">
+          <div class="photo-frame">
+            <h2 class="card-title">
+              <span>🤔</span> 宝宝不喜欢社交？
+            </h2>
+            <p class="body-text" style="text-align: center;">
+              别担心！现在宝宝还不会把小伙伴当"同伴"，只会各玩各的（平行游戏），这很正常。
+            </p>
+          </div>
+          <ul class="cute-list body-text">
+            <li>先从和家人互动开始</li>
+            <li>多带去有小朋友的环境观察</li>
+            <li>家长示范怎么打招呼、分享</li>
+          </ul>
+        </div>
 
-    <div class="content-card">
-      <h2 class="card-title"><span class="card-icon">🙋</span>应对自我意识</h2>
-      <ul class="feature-list">
-        <li class="feature-item"><span class="feature-bullet">✓</span><span>家长也要尊重自己的感受与权利</span></li>
-        <li class="feature-item"><span class="feature-bullet">✓</span><span>和宝宝像朋友一样沟通商量</span></li>
-        <li class="feature-item"><span class="feature-bullet">✓</span><span>真正尊重宝宝，不随意处置他的物品</span></li>
-      </ul>
-    </div>
+        <!-- Photo 2 -->
+        <div class="photo-card">
+          <div class="photo-frame">
+            <h2 class="card-title">
+              <span>📏</span> 建立规则意识
+            </h2>
+          </div>
+          <ul class="cute-list body-text rule-list">
+            <li><strong>生活场景入手：</strong>超市付款才能拿、滑梯要排队</li>
+            <li><strong>标准要统一：</strong>家里家外一个样，爸妈态度要一致</li>
+            <li><strong>不要太多限制：</strong>太多"不准"会让宝宝抵触</li>
+          </ul>
+        </div>
 
-    <div class="tip-box">
-      <div class="tip-label">💡 温馨提示</div>
-      <p class="tip-text">规则不是束缚，而是保护宝宝安全、帮他更好适应社会的爱的体现。</p>
-    </div>
+        <!-- Post-it Note -->
+        <div class="photo-card">
+          <div class="tip-title" style="color: #F57F17; font-family: 'Ma Shan Zheng', cursive;">💡 为什么宝宝会打人？</div>
+          <p class="body-text" style="color: #EF6C00;">
+            通常是因为好奇、想引起注意或不知道怎么表达。平静制止，示范正确动作（如轻轻摸），千万不要以暴制暴哦！
+          </p>
+        </div>
+      </div>
 
-    <footer class="footer">
-      <p class="source">《崔玉涛育儿百科》</p>
-      <div class="page-num">8</div>
-    </footer>
+      <footer class="poster-footer">
+        <p>第 14 章 · 社交培养</p>
+      </footer>
+    </div>
   </div>
 </body>
 </html>

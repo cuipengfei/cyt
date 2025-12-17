@@ -2,421 +2,262 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=1080, height=1920">
+  <meta name="viewport" content="width=1080">
   <title>了解宝宝 - 12~14个月</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/base.css">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
     :root {
-      --bg-gradient-1: #FFF0F5;
-      --bg-gradient-2: #FFE4EC;
-      --bg-gradient-3: #FFC0CB;
-      --accent: #FF6B9D;
-      --accent-dark: #E85A8A;
-      --text-primary: #5D4157;
-      --text-secondary: #8B7085;
-      --card-bg: rgba(255, 255, 255, 0.85);
-      --shadow: rgba(255, 107, 157, 0.2);
+      --primary: #FF6B9D;
+      --secondary: #FFB7C5;
+      --accent: #FFD1DC;
+      --text: #5D4157;
     }
 
-    body {
-      width: 1080px;
-      height: 1920px;
-      font-family: 'Noto Sans SC', sans-serif;
-      background: linear-gradient(145deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 50%, var(--bg-gradient-3) 100%);
-      position: relative;
-      overflow: hidden;
+    /* 独特的背景风格 - 柔和的云朵渐变 */
+    .poster-bg {
+      background: linear-gradient(180deg, #FFF0F5 0%, #FFE4EC 100%);
     }
 
-    /* 装饰元素 - 云朵 */
-    .cloud {
+    /* 定制装饰元素 - 纯 CSS 绘制 */
+    .deco-circle {
       position: absolute;
-      background: rgba(255, 255, 255, 0.7);
-      border-radius: 100px;
-    }
-    .cloud::before, .cloud::after {
-      content: '';
-      position: absolute;
-      background: inherit;
       border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(5px);
     }
-    .cloud-1 {
-      width: 180px;
-      height: 60px;
-      top: 80px;
-      left: -40px;
-    }
-    .cloud-1::before {
-      width: 80px;
-      height: 80px;
-      top: -40px;
-      left: 25px;
-    }
-    .cloud-1::after {
-      width: 60px;
-      height: 60px;
-      top: -30px;
-      left: 80px;
-    }
-    .cloud-2 {
-      width: 150px;
-      height: 50px;
-      top: 200px;
-      right: 60px;
-    }
-    .cloud-2::before {
-      width: 70px;
-      height: 70px;
-      top: -35px;
-      left: 20px;
-    }
-    .cloud-2::after {
-      width: 50px;
-      height: 50px;
-      top: -25px;
-      left: 70px;
-    }
+    .c1 { width: 400px; height: 400px; top: -100px; right: -100px; background: radial-gradient(circle, var(--accent), transparent); }
+    .c2 { width: 300px; height: 300px; bottom: 200px; left: -100px; background: radial-gradient(circle, var(--secondary), transparent); }
 
-    /* 装饰元素 - 星星 */
-    .star {
-      position: absolute;
-      width: 0;
-      height: 0;
-      border-left: 15px solid transparent;
-      border-right: 15px solid transparent;
-      border-bottom: 35px solid rgba(255, 215, 0, 0.6);
-    }
-    .star::after {
-      content: '';
-      position: absolute;
-      width: 0;
-      height: 0;
-      border-left: 15px solid transparent;
-      border-right: 15px solid transparent;
-      border-top: 35px solid rgba(255, 215, 0, 0.6);
-      top: 10px;
-      left: -15px;
-    }
-    .star-1 { top: 350px; right: 100px; transform: scale(0.6) rotate(15deg); }
-    .star-2 { top: 1200px; left: 80px; transform: scale(0.5) rotate(-10deg); }
-    .star-3 { top: 1600px; right: 150px; transform: scale(0.7) rotate(25deg); }
+    /* 标题样式定制 */
+    h1.main-title { color: var(--text); }
+    .book-info { color: var(--primary); border: 2px solid var(--primary); }
 
-    /* 装饰元素 - 爱心 */
-    .heart {
-      position: absolute;
-      width: 40px;
-      height: 40px;
-      background: rgba(255, 107, 157, 0.4);
-      transform: rotate(-45deg);
-      border-radius: 0 0 0 10px;
-    }
-    .heart::before, .heart::after {
-      content: '';
-      position: absolute;
-      width: 40px;
-      height: 40px;
-      background: inherit;
-      border-radius: 50%;
-    }
-    .heart::before { top: -20px; left: 0; }
-    .heart::after { top: 0; left: 20px; }
-    .heart-1 { top: 500px; left: 60px; transform: rotate(-45deg) scale(0.7); }
-    .heart-2 { top: 900px; right: 80px; transform: rotate(-45deg) scale(0.5); }
-    .heart-3 { top: 1400px; left: 120px; transform: rotate(-45deg) scale(0.6); }
-
-    /* 装饰元素 - 圆点 */
-    .dots {
-      position: absolute;
-      width: 200px;
-      height: 200px;
-      background-image: radial-gradient(circle, rgba(255, 182, 193, 0.5) 8px, transparent 8px);
-      background-size: 40px 40px;
-    }
-    .dots-1 { bottom: 100px; right: -50px; transform: rotate(15deg); }
-    .dots-2 { top: 600px; left: -80px; transform: rotate(-10deg); }
-
-    /* 主内容容器 */
-    .container {
-      width: 100%;
-      height: 100%;
-      padding: 80px 60px;
-      display: flex;
-      flex-direction: column;
+    /* 时间轴布局 - 替换原有卡片样式 */
+    .timeline-container {
       position: relative;
-      z-index: 10;
+      padding: 20px 0;
+      max-width: 900px;
+      margin: 0 auto;
     }
 
-    /* 头部 */
-    .header {
-      text-align: center;
-      margin-bottom: 50px;
-    }
-
-    .chapter-badge {
-      display: inline-block;
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      color: white;
-      font-size: 28px;
-      font-weight: 700;
-      padding: 12px 40px;
-      border-radius: 50px;
-      margin-bottom: 30px;
-      box-shadow: 0 8px 25px var(--shadow);
-    }
-
-    .title {
-      font-family: 'ZCOOL KuaiLe', cursive;
-      font-size: 72px;
-      color: var(--text-primary);
-      margin-bottom: 20px;
-      text-shadow: 3px 3px 0 rgba(255, 255, 255, 0.8);
-    }
-
-    .subtitle {
-      font-size: 36px;
-      color: var(--text-secondary);
-      font-weight: 500;
-    }
-
-    /* 装饰分隔线 */
-    .divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
-      margin: 40px 0;
-    }
-    .divider-line {
-      width: 120px;
-      height: 4px;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    /* 中间垂直线 */
+    .timeline-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 4px;
+      background: var(--secondary);
+      transform: translateX(-50%);
       border-radius: 2px;
-    }
-    .divider-icon {
-      font-size: 40px;
-    }
-
-    /* 内容卡片 */
-    .content-card {
-      background: var(--card-bg);
-      border-radius: 40px;
-      padding: 50px;
-      margin-bottom: 30px;
-      box-shadow: 0 15px 40px var(--shadow);
-      border: 3px solid rgba(255, 255, 255, 0.9);
+      background-image: linear-gradient(to bottom, var(--primary) 50%, rgba(255,255,255,0) 0%);
+      background-position: right;
+      background-size: 10px 20px;
+      background-repeat: repeat-y;
     }
 
-    .card-title {
-      font-family: 'ZCOOL KuaiLe', cursive;
-      font-size: 42px;
-      color: var(--accent);
-      margin-bottom: 30px;
-      display: flex;
-      align-items: center;
-      gap: 15px;
+    /* 时间轴节点 */
+    .timeline-item {
+      position: relative;
+      width: 45%;
+      margin-bottom: 40px;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(255, 107, 157, 0.15);
+      border: 3px solid #fff;
     }
 
-    .card-icon {
-      width: 60px;
-      height: 60px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    /* 左侧节点 */
+    .timeline-item:nth-child(odd) {
+      margin-left: 0;
+      margin-right: auto;
+    }
+    /* 连接点 - 左侧 */
+    .timeline-item:nth-child(odd)::after {
+      content: '👶';
+      position: absolute;
+      right: -67px; /* 50% width + gap */
+      top: 20px;
+      width: 40px;
+      height: 40px;
+      background: #fff;
       border-radius: 50%;
+      border: 3px solid var(--primary);
+      z-index: 2;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 32px;
-      color: white;
-    }
-
-    /* 列表样式 */
-    .feature-list {
-      list-style: none;
-    }
-
-    .feature-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 20px;
-      margin-bottom: 25px;
-      font-size: 32px;
-      color: var(--text-primary);
-      line-height: 1.6;
-    }
-
-    .feature-bullet {
-      width: 36px;
-      height: 36px;
-      min-width: 36px;
-      background: linear-gradient(135deg, #FFB6C1, #FF69B4);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
       font-size: 20px;
-      font-weight: bold;
-      margin-top: 6px;
+    }
+    /* 连接线 - 左侧 */
+    .timeline-item:nth-child(odd)::before {
+      content: '';
+      position: absolute;
+      right: -45px;
+      top: 40px;
+      width: 45px;
+      height: 2px;
+      background: var(--primary);
     }
 
-    /* 提示框 */
-    .tip-box {
-      background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 182, 193, 0.2));
-      border-radius: 25px;
-      padding: 35px;
-      border-left: 8px solid var(--accent);
-      margin-top: 30px;
+    /* 右侧节点 */
+    .timeline-item:nth-child(even) {
+      margin-left: auto;
+      margin-right: 0;
+    }
+    /* 连接点 - 右侧 */
+    .timeline-item:nth-child(even)::after {
+      content: '✨';
+      position: absolute;
+      left: -67px;
+      top: 20px;
+      width: 40px;
+      height: 40px;
+      background: #fff;
+      border-radius: 50%;
+      border: 3px solid var(--primary);
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    /* 连接线 - 右侧 */
+    .timeline-item:nth-child(even)::before {
+      content: '';
+      position: absolute;
+      left: -45px;
+      top: 40px;
+      width: 45px;
+      height: 2px;
+      background: var(--primary);
     }
 
-    .tip-label {
-      font-weight: 700;
-      color: var(--accent);
+    .timeline-title {
       font-size: 28px;
+      color: var(--primary);
+      font-weight: bold;
       margin-bottom: 15px;
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .tip-text {
-      font-size: 30px;
-      color: var(--text-secondary);
-      line-height: 1.7;
+    /* 提示框定制 - 底部全宽 */
+    .tip-box {
+      background: #FFF9C4;
+      border: 3px dashed #FBC02D;
+      border-radius: 30px;
+      padding: 40px;
+      margin-top: 40px;
+      position: relative;
+      z-index: 2;
+    }
+    .tip-title {
+      color: #F57F17;
+      font-family: 'ZCOOL XiaoWei', serif;
+      font-size: 36px;
+      margin-bottom: 15px;
     }
 
-    /* 底部 */
-    .footer {
-      margin-top: auto;
-      text-align: center;
-      padding-top: 40px;
-    }
+    /* 列表图标定制 - 保持之前的修复 */
+    ul.cute-list li:nth-child(1)::before { content: '👣'; }
+    ul.cute-list li:nth-child(2)::before { content: '🗣️'; }
+    ul.cute-list li:nth-child(3)::before { content: '🤏'; }
+    ul.cute-list li:nth-child(4)::before { content: '👋'; }
+    ul.cute-list li:nth-child(5)::before { content: '🧱'; }
 
-    .source {
-      font-size: 26px;
-      color: var(--text-secondary);
-      opacity: 0.8;
-    }
+    ul.surprise-list li:nth-child(1)::before { content: '🧍'; }
+    ul.surprise-list li:nth-child(2)::before { content: '🦵'; }
+    ul.surprise-list li:nth-child(3)::before { content: '🧹'; }
+    ul.surprise-list li:nth-child(4)::before { content: '🥤'; }
 
-    .page-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 60px;
-      height: 60px;
-      background: var(--accent);
-      color: white;
-      font-size: 28px;
-      font-weight: 700;
-      border-radius: 50%;
-      margin-top: 20px;
-    }
-
-    /* 婴儿脚印装饰 */
-    .footprint {
+    /* 底部脚印装饰 */
+    .footprint-container {
       position: absolute;
-      opacity: 0.15;
+      bottom: 50px;
+      right: 50px;
+      opacity: 0.1;
+      transform: rotate(-15deg);
     }
-    .footprint svg {
-      width: 80px;
-      height: 100px;
-      fill: var(--accent);
-    }
-    .footprint-1 { bottom: 300px; right: 60px; transform: rotate(-20deg); }
-    .footprint-2 { bottom: 400px; right: 140px; transform: rotate(10deg) scale(0.8); }
+    .footprint-container svg { width: 150px; fill: var(--primary); }
+
   </style>
 </head>
 <body>
-  <!-- 装饰元素 -->
-  <div class="cloud cloud-1"></div>
-  <div class="cloud cloud-2"></div>
-  <div class="star star-1"></div>
-  <div class="star star-2"></div>
-  <div class="star star-3"></div>
-  <div class="heart heart-1"></div>
-  <div class="heart heart-2"></div>
-  <div class="heart heart-3"></div>
-  <div class="dots dots-1"></div>
-  <div class="dots dots-2"></div>
-
-  <!-- 婴儿脚印 -->
-  <div class="footprint footprint-1">
-    <svg viewBox="0 0 100 140">
-      <ellipse cx="50" cy="90" rx="35" ry="50"/>
-      <circle cx="25" cy="25" r="15"/>
-      <circle cx="50" cy="15" r="13"/>
-      <circle cx="75" cy="25" r="15"/>
-      <circle cx="85" cy="50" r="12"/>
-      <circle cx="15" cy="50" r="12"/>
-    </svg>
-  </div>
-  <div class="footprint footprint-2">
-    <svg viewBox="0 0 100 140">
-      <ellipse cx="50" cy="90" rx="35" ry="50"/>
-      <circle cx="25" cy="25" r="15"/>
-      <circle cx="50" cy="15" r="13"/>
-      <circle cx="75" cy="25" r="15"/>
-      <circle cx="85" cy="50" r="12"/>
-      <circle cx="15" cy="50" r="12"/>
-    </svg>
-  </div>
-
-  <div class="container">
-    <header class="header">
-      <div class="chapter-badge">第14章</div>
-      <h1 class="title">了解宝宝</h1>
-      <p class="subtitle">12 ~ 14 个月发育里程碑</p>
-    </header>
-
-    <div class="divider">
-      <div class="divider-line"></div>
-      <span class="divider-icon">👶</span>
-      <div class="divider-line"></div>
+  <div class="poster-container">
+    <!-- 背景层 -->
+    <div class="poster-bg">
+      <div class="deco-circle c1"></div>
+      <div class="deco-circle c2"></div>
     </div>
 
-    <div class="content-card">
-      <h2 class="card-title">
-        <span class="card-icon">🌟</span>
-        12个月宝宝会做什么
-      </h2>
-      <ul class="feature-list">
-        <li class="feature-item">
-          <span class="feature-bullet">1</span>
-          <span>扶着家具走，开始尝试独立行走</span>
-        </li>
-        <li class="feature-item">
-          <span class="feature-bullet">2</span>
-          <span>咿咿呀呀学说话，会发 dada、mama 的音</span>
-        </li>
-        <li class="feature-item">
-          <span class="feature-bullet">3</span>
-          <span>用拇指和食指捏东西（精细动作）</span>
-        </li>
-        <li class="feature-item">
-          <span class="feature-bullet">4</span>
-          <span>会玩拍手游戏，跟别人挥手再见</span>
-        </li>
-        <li class="feature-item">
-          <span class="feature-bullet">5</span>
-          <span>用积木块等物品对敲玩耍</span>
-        </li>
-      </ul>
-    </div>
+    <!-- 内容层 -->
+    <div class="content-layer">
+      <!-- 头部 -->
+      <header style="text-align: center; margin-bottom: 60px;">
+        <div class="book-info">《崔玉涛育儿百科》 12 ~ 14 个月</div>
+        <h1 class="main-title">了解宝宝的发育</h1>
+        <div style="font-size: 36px; color: var(--primary); font-family: 'ZCOOL XiaoWei', serif;">
+          宝贝满周岁啦！🎉
+        </div>
+      </header>
 
-    <div class="tip-box">
-      <div class="tip-label">💡 温馨提示</div>
-      <p class="tip-text">每个宝宝发育节奏不同，以上只是参考标准。如有疑虑，建议咨询儿科医生。</p>
-    </div>
+      <!-- 主要内容卡片 -->
+      <div class="timeline-container">
+        <!-- 12个月能力 -->
+        <div class="timeline-item">
+          <div class="timeline-title">
+            <span>🌟</span> 12个月宝宝会做什么
+          </div>
+          <ul class="cute-list body-text">
+            <li>扶着家具走，开始尝试独立行走</li>
+            <li>咿咿呀呀学说话，会发 dada、mama 的音</li>
+            <li>用拇指和食指精细地捏东西</li>
+            <li>会玩拍手游戏，跟别人挥手再见</li>
+            <li>用积木块等物品对敲玩耍</li>
+          </ul>
+        </div>
 
-    <footer class="footer">
-      <p class="source">《崔玉涛育儿百科》</p>
-      <div class="page-num">1</div>
-    </footer>
+        <!-- 惊喜表现 -->
+        <div class="timeline-item">
+          <div class="timeline-title">
+            <span>🚀</span> 可能的惊喜表现
+          </div>
+          <ul class="cute-list body-text surprise-list">
+            <li>不用扶东西也能站立一瞬间</li>
+            <li>弯腰捡东西后再站起来</li>
+            <li>模仿大人做简单的家务</li>
+            <li>尝试用水杯喝水</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 提示框 -->
+      <div class="tip-box">
+        <div class="tip-title">💡 崔医生温馨提示</div>
+        <p class="body-text" style="color: #555;">
+          每个宝宝发育节奏不同，"应该会"指的是90%的宝宝能做到。如有疑虑，建议咨询儿科医生。
+        </p>
+      </div>
+
+      <!-- 底部 -->
+      <footer class="poster-footer">
+        <p>第 14 章 · 了解宝宝</p>
+      </footer>
+
+      <!-- 装饰脚印 -->
+      <div class="footprint-container">
+        <svg viewBox="0 0 100 140">
+          <path d="M50,140c-25,0-45-20-45-45V55c0-25,20-45,45-45s45,20,45,45v40C95,120,75,140,50,140z"/>
+          <circle cx="20" cy="20" r="12"/>
+          <circle cx="50" cy="10" r="12"/>
+          <circle cx="80" cy="20" r="12"/>
+        </svg>
+      </div>
+    </div>
   </div>
 </body>
 </html>

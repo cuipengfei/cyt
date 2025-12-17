@@ -2,178 +2,207 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=1080, height=1920">
+  <meta name="viewport" content="width=1080">
   <title>情绪管理 - 12~14个月</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/base.css">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
-      --bg-gradient-1: #FCE4EC;
-      --bg-gradient-2: #F8BBD9;
-      --bg-gradient-3: #F48FB1;
-      --accent: #C2185B;
-      --accent-light: #EC407A;
-      --text-primary: #880E4F;
-      --text-secondary: #AD1457;
-      --card-bg: rgba(255, 255, 255, 0.92);
-      --shadow: rgba(194, 24, 91, 0.2);
+      --primary: #E91E63;
+      --secondary: #F48FB1;
+      --accent: #FCE4EC;
+      --text: #880E4F;
     }
-    body {
-      width: 1080px; height: 1920px;
-      font-family: 'Noto Sans SC', sans-serif;
-      background: linear-gradient(150deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 50%, var(--bg-gradient-3) 100%);
-      position: relative; overflow: hidden;
+
+    /* 甜美粉色 - 情感主题 */
+    .poster-bg {
+      background: linear-gradient(180deg, #FCE4EC 0%, #F8BBD9 100%);
     }
-    /* 装饰 - 爱心 */
-    .heart { position: absolute; }
-    .heart::before { content: '❤️'; font-size: 50px; opacity: 0.2; }
-    .heart-1 { top: 100px; right: 100px; }
-    .heart-2 { top: 200px; left: 80px; }
-    .heart-2::before { font-size: 35px; }
-    .heart-3 { bottom: 300px; right: 120px; }
-    .heart-3::before { font-size: 40px; }
-    .heart-4 { bottom: 400px; left: 100px; }
-    .heart-4::before { font-size: 30px; }
-    /* 装饰 - 表情 */
-    .emoji-deco { position: absolute; font-size: 45px; opacity: 0.25; }
-    .emoji-1 { top: 350px; left: 50px; }
-    .emoji-2 { top: 700px; right: 60px; }
-    .emoji-3 { bottom: 200px; left: 150px; }
-    /* 装饰 - 波浪线 */
-    .wave-line { position: absolute; width: 200px; height: 30px; }
-    .wave-line svg { width: 100%; height: 100%; }
-    .wave-line path { fill: none; stroke: rgba(194, 24, 91, 0.15); stroke-width: 4; }
-    .wave-1 { top: 500px; left: -30px; }
-    .wave-2 { bottom: 350px; right: -30px; transform: scaleX(-1); }
-    /* 内容 */
-    .container { width: 100%; height: 100%; padding: 80px 60px; display: flex; flex-direction: column; position: relative; z-index: 10; }
-    .header { text-align: center; margin-bottom: 35px; }
-    .chapter-badge {
-      display: inline-block; background: linear-gradient(135deg, var(--accent), var(--accent-light));
-      color: white; font-size: 28px; font-weight: 700; padding: 12px 40px; border-radius: 50px;
-      margin-bottom: 22px; box-shadow: 0 8px 25px var(--shadow);
+
+    /* 装饰：爱心雨 */
+    .heart-rain {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="%23E91E63" opacity="0.1"><path d="M10 18l-1.45-1.32C3.4 12.03 0 8.86 0 5.25 0 2.42 2.16 0 5.25 0c1.74 0 3.41.81 4.75 2.09C11.34.81 13.01 0 14.75 0 17.84 0 20 2.42 20 5.25c0 3.61-3.4 6.78-8.55 11.44L10 18z"/></svg>');
+      background-size: 60px 60px;
+      opacity: 0.3;
     }
-    .title { font-family: 'ZCOOL KuaiLe', cursive; font-size: 68px; color: var(--text-primary); margin-bottom: 12px; }
-    .subtitle { font-size: 30px; color: var(--text-secondary); font-weight: 500; }
-    .divider { display: flex; align-items: center; justify-content: center; gap: 20px; margin: 30px 0; }
-    .divider-line { width: 100px; height: 4px; background: linear-gradient(90deg, transparent, var(--accent), transparent); border-radius: 2px; }
-    .divider-icon { font-size: 36px; }
-    .content-card {
-      background: var(--card-bg); border-radius: 32px; padding: 35px; margin-bottom: 22px;
-      box-shadow: 0 12px 35px var(--shadow); border: 3px solid rgba(255, 255, 255, 0.9);
+
+    /* 装饰：大表情 */
+    .emoji-bg {
+      position: absolute;
+      font-size: 150px;
+      opacity: 0.1;
+      filter: grayscale(0.5);
     }
-    .card-title {
-      font-family: 'ZCOOL KuaiLe', cursive; font-size: 36px; color: var(--accent);
-      margin-bottom: 20px; display: flex; align-items: center; gap: 12px;
+    .e1 { top: 150px; right: 80px; transform: rotate(15deg); }
+    .e2 { bottom: 300px; left: 60px; transform: rotate(-10deg); }
+
+    /* 标题定制 */
+    h1.main-title { color: #C2185B; font-weight: bold; }
+    .book-info { color: #880E4F; background: rgba(255,255,255,0.7); }
+
+    /* 漫画布局 */
+    .comic-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      padding: 20px;
     }
-    .card-icon {
-      width: 50px; height: 50px; background: linear-gradient(135deg, var(--accent), var(--accent-light));
-      border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; color: white;
+
+    /* 漫画格子 */
+    .comic-panel {
+      background: white;
+      border: 6px solid #C2185B;
+      border-radius: 10px;
+      padding: 25px;
+      position: relative;
+      box-shadow: 10px 10px 0 #F48FB1;
     }
-    .feature-list { list-style: none; }
-    .feature-item {
-      display: flex; align-items: flex-start; gap: 15px; margin-bottom: 16px;
-      font-size: 25px; color: var(--text-primary); line-height: 1.6;
+
+    /* 布局变化 */
+    .comic-panel.large {
+      grid-column: span 2;
     }
-    .feature-bullet {
-      width: 30px; height: 30px; min-width: 30px; background: linear-gradient(135deg, var(--accent-light), var(--accent));
-      border-radius: 50%; display: flex; align-items: center; justify-content: center;
-      color: white; font-size: 15px; font-weight: bold; margin-top: 3px;
+    .comic-panel.tall {
+      grid-row: span 2;
     }
-    .emotion-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px; }
+
+    /* 对话气泡尾巴 */
+    .comic-panel::after {
+      content: '';
+      position: absolute;
+      bottom: -30px;
+      right: 60px;
+      border: 30px solid transparent;
+      border-top-color: white;
+      border-right: 0;
+      border-bottom: 0;
+      z-index: 2;
+    }
+    .comic-panel::before {
+      content: '';
+      position: absolute;
+      bottom: -44px;
+      right: 56px;
+      border: 32px solid transparent;
+      border-top-color: #C2185B;
+      border-right: 0;
+      border-bottom: 0;
+      z-index: 1;
+    }
+
+    /* 移除旧的 section-card 样式 */
+    /* 情绪网格 - 嵌入 */
+    .emotion-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 15px;
+    }
     .emotion-item {
-      background: rgba(194, 24, 91, 0.08); border-radius: 18px; padding: 18px;
+      background: #FCE4EC;
+      border: 2px dashed #F06292;
+      border-radius: 10px;
+      padding: 10px;
       text-align: center;
     }
-    .emotion-emoji { font-size: 36px; margin-bottom: 8px; }
-    .emotion-label { font-size: 22px; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
-    .emotion-desc { font-size: 20px; color: var(--text-secondary); line-height: 1.5; }
-    .tip-box {
-      background: linear-gradient(135deg, rgba(194, 24, 91, 0.08), rgba(236, 64, 122, 0.08));
-      border-radius: 22px; padding: 25px; border-left: 6px solid var(--accent); margin-top: 15px;
+    .emotion-icon { font-size: 50px; display: block; margin-bottom: 5px; }
+    .emotion-name { font-size: 24px; color: #C2185B; font-weight: bold; display: block; margin-bottom: 5px; }
+    .emotion-desc { font-size: 20px; color: #880E4F; line-height: 1.3; }
+
+    /* 标题定制 */
+    h1.main-title { color: #C2185B; font-weight: bold; transform: rotate(-2deg); display: inline-block; background: white; padding: 10px 20px; border: 4px solid #C2185B; box-shadow: 5px 5px 0 #F48FB1; }
+    .book-info { color: #880E4F; background: rgba(255,255,255,0.7); }
+
+    /* 列表定制 */
+    ul.cute-list li:nth-child(1)::before { content: '🌱'; }
+    ul.cute-list li:nth-child(2)::before { content: '🙊'; }
+    ul.cute-list li:nth-child(3)::before { content: '👪'; }
+    ul.cute-list li:nth-child(4)::before { content: '🍎'; }
+
+    /* 提示框定制 - 作为最后一格 */
+    .comic-panel.tip-panel {
+      background: #FFF9C4;
+      border-color: #FBC02D;
+      box-shadow: 10px 10px 0 #FFF176;
     }
-    .tip-label { font-weight: 700; color: var(--accent); font-size: 24px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
-    .tip-text { font-size: 23px; color: var(--text-secondary); line-height: 1.65; }
-    .footer { margin-top: auto; text-align: center; padding-top: 20px; }
-    .source { font-size: 22px; color: var(--text-secondary); opacity: 0.8; }
-    .page-num {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 52px; height: 52px; background: var(--accent); color: white;
-      font-size: 24px; font-weight: 700; border-radius: 50%; margin-top: 12px;
-    }
+    .comic-panel.tip-panel::before { border-top-color: #FBC02D; }
+    .comic-panel.tip-panel::after { border-top-color: #FFF9C4; }
   </style>
 </head>
 <body>
-  <div class="heart heart-1"></div>
-  <div class="heart heart-2"></div>
-  <div class="heart heart-3"></div>
-  <div class="heart heart-4"></div>
-  <span class="emoji-deco emoji-1">😊</span>
-  <span class="emoji-deco emoji-2">🥺</span>
-  <span class="emoji-deco emoji-3">😢</span>
-  <div class="wave-line wave-1"><svg viewBox="0 0 200 30"><path d="M0,15 Q25,0 50,15 T100,15 T150,15 T200,15"/></svg></div>
-  <div class="wave-line wave-2"><svg viewBox="0 0 200 30"><path d="M0,15 Q25,0 50,15 T100,15 T150,15 T200,15"/></svg></div>
-
-  <div class="container">
-    <header class="header">
-      <div class="chapter-badge">第14章</div>
-      <h1 class="title">理解宝宝情绪</h1>
-      <p class="subtitle">情绪特点与应对方法</p>
-    </header>
-
-    <div class="divider">
-      <div class="divider-line"></div>
-      <span class="divider-icon">💕</span>
-      <div class="divider-line"></div>
+  <div class="poster-container">
+    <div class="poster-bg">
+      <div class="heart-rain"></div>
+      <div class="emoji-bg e1">😂</div>
+      <div class="emoji-bg e2">😭</div>
     </div>
 
-    <div class="content-card">
-      <h2 class="card-title"><span class="card-icon">🎭</span>这个阶段的情绪特点</h2>
-      <div class="emotion-grid">
-        <div class="emotion-item">
-          <div class="emotion-emoji">🥰</div>
-          <div class="emotion-label">同情心丰富</div>
-          <div class="emotion-desc">容易受身边人情绪影响，妈妈哭他也哭</div>
+    <div class="content-layer">
+      <header style="text-align: center; margin-bottom: 60px;">
+        <div class="book-info">《崔玉涛育儿百科》 12 ~ 14 个月</div>
+        <h1 class="main-title">读懂宝宝的小情绪</h1>
+        <div style="font-size: 32px; color: var(--text); font-family: 'ZCOOL XiaoWei', serif;">
+          每一次哭闹，都是成长的表达 💕
         </div>
-        <div class="emotion-item">
-          <div class="emotion-emoji">😰</div>
-          <div class="emotion-label">害羞焦虑</div>
-          <div class="emotion-desc">见到陌生人躲到大人身后或哭</div>
+      </header>
+
+      <div class="comic-grid">
+        <!-- Panel 1: Emotion Grid (Large) -->
+        <div class="comic-panel large">
+          <h2 class="card-title" style="color: #C2185B;">
+            <span>🎭</span> 1岁宝宝的情绪画像
+          </h2>
+          <div class="emotion-grid body-text">
+            <div class="emotion-item">
+              <span class="emotion-icon">🥰</span>
+              <span class="emotion-name">同情心爆棚</span>
+              <span class="emotion-desc">看妈妈哭，我也想哭</span>
+            </div>
+            <div class="emotion-item">
+              <span class="emotion-icon">😰</span>
+              <span class="emotion-name">害羞焦虑</span>
+              <span class="emotion-desc">陌生人走开！躲妈妈身后</span>
+            </div>
+            <div class="emotion-item">
+              <span class="emotion-icon">🤗</span>
+              <span class="emotion-name">超级粘人</span>
+              <span class="emotion-desc">妈妈去哪我去哪，一刻不分</span>
+            </div>
+            <div class="emotion-item">
+              <span class="emotion-icon">😤</span>
+              <span class="emotion-name">固执己见</span>
+              <span class="emotion-desc">不论什么要求，立刻就要！</span>
+            </div>
+          </div>
         </div>
-        <div class="emotion-item">
-          <div class="emotion-emoji">🤗</div>
-          <div class="emotion-label">依赖父母</div>
-          <div class="emotion-desc">父母离开视线就大哭大叫</div>
+
+        <!-- Panel 2: Say No (Normal) -->
+        <div class="comic-panel large">
+          <h2 class="card-title" style="color: #C2185B;">
+            <span>🙅</span> 当宝宝说"不"时
+          </h2>
+          <ul class="cute-list body-text">
+            <li><strong>这是独立的开始：</strong>说明他有想法了，别急着生气</li>
+            <li><strong>口是心非：</strong>有时候说"不"，其实是不知道怎么表达</li>
+            <li><strong>家长少说"不"：</strong>榜样的力量很重要</li>
+            <li><strong>多做选择题：</strong>"吃苹果还是香蕉？"代替"吃不吃？"</li>
+          </ul>
         </div>
-        <div class="emotion-item">
-          <div class="emotion-emoji">😤</div>
-          <div class="emotion-label">非常执拗</div>
-          <div class="emotion-desc">无法容忍"等一等"或被拒绝</div>
+
+        <!-- Panel 3: Tip (Tip Panel) -->
+        <div class="comic-panel tip-panel large">
+          <div class="tip-title" style="color: #EF6C00;">💡 爱的处方</div>
+          <p class="body-text" style="color: #E65100;">
+            在这个过渡阶段，宝宝内心充满矛盾。请多一点理解、关爱和拥抱，这是给他最好的安全感。
+          </p>
         </div>
       </div>
-    </div>
 
-    <div class="content-card">
-      <h2 class="card-title"><span class="card-icon">🙅</span>应对宝宝说"不"</h2>
-      <ul class="feature-list">
-        <li class="feature-item"><span class="feature-bullet">1</span><span>家长自己少说"不"，以身作则</span></li>
-        <li class="feature-item"><span class="feature-bullet">2</span><span>多给宝宝选择的机会，减少否定次数</span></li>
-        <li class="feature-item"><span class="feature-bullet">3</span><span>宝宝说"不"可能只是在学习回应方式</span></li>
-        <li class="feature-item"><span class="feature-bullet">4</span><span>正确引导，让他学会合理表达拒绝</span></li>
-      </ul>
+      <footer class="poster-footer">
+        <p>第 14 章 · 情绪管理</p>
+      </footer>
     </div>
-
-    <div class="tip-box">
-      <div class="tip-label">💡 家长要做到</div>
-      <p class="tip-text">给予更多理解、关爱和鼓励，避免过度保护。宝宝会逐渐学会控制情绪，独自去尝试和探索。</p>
-    </div>
-
-    <footer class="footer">
-      <p class="source">《崔玉涛育儿百科》</p>
-      <div class="page-num">7</div>
-    </footer>
   </div>
 </body>
 </html>
