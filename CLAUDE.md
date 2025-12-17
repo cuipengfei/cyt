@@ -28,7 +28,7 @@ python src/pdf_utils.py <pdf_path> --extract 10 20 out.pdf   # 提取第10-20页
 4. **生成 Markdown** - 根据图片内容手动编写或修正 Markdown
 
 **注意：不要使用 tesseract OCR**，直接用 Claude 读取 PNG 图片效果更好。
-
+Hey. 
 ## 代码架构
 
 ```
