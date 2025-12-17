@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, height=1920">
+  <title>喂养常识 - 12~14个月</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg-gradient-1: #FFF8E1;
+      --bg-gradient-2: #FFECB3;
+      --bg-gradient-3: #FFE082;
+      --accent: #F57C00;
+      --accent-light: #FFB74D;
+      --text-primary: #E65100;
+      --text-secondary: #FF8F00;
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --shadow: rgba(245, 124, 0, 0.2);
+    }
+    body {
+      width: 1080px; height: 1920px;
+      font-family: 'Noto Sans SC', sans-serif;
+      background: linear-gradient(150deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 50%, var(--bg-gradient-3) 100%);
+      position: relative; overflow: hidden;
+    }
+    /* 装饰 - 食物图标 */
+    .food-icon { position: absolute; font-size: 60px; opacity: 0.25; }
+    .food-1 { top: 120px; right: 100px; transform: rotate(15deg); }
+    .food-2 { top: 280px; left: 60px; transform: rotate(-10deg); font-size: 50px; }
+    .food-3 { top: 1100px; right: 80px; transform: rotate(20deg); font-size: 55px; }
+    .food-4 { bottom: 250px; left: 100px; transform: rotate(-15deg); font-size: 45px; }
+    /* 装饰 - 碗和勺子形状 */
+    .bowl { position: absolute; width: 120px; height: 60px; border: 6px solid rgba(245, 124, 0, 0.2); border-top: none; border-radius: 0 0 60px 60px; }
+    .bowl::after { content: ''; position: absolute; width: 8px; height: 80px; background: rgba(245, 124, 0, 0.15); border-radius: 4px; top: -70px; right: -30px; transform: rotate(30deg); }
+    .bowl-1 { top: 450px; left: -20px; }
+    .bowl-2 { bottom: 400px; right: 50px; transform: scale(0.8); }
+    /* 装饰 - 星星点缀 */
+    .sparkle { position: absolute; width: 20px; height: 20px; }
+    .sparkle::before, .sparkle::after { content: ''; position: absolute; background: rgba(255, 183, 77, 0.6); }
+    .sparkle::before { width: 4px; height: 20px; left: 8px; border-radius: 2px; }
+    .sparkle::after { width: 20px; height: 4px; top: 8px; border-radius: 2px; }
+    .sparkle-1 { top: 200px; right: 200px; }
+    .sparkle-2 { top: 700px; left: 100px; transform: scale(0.7); }
+    .sparkle-3 { bottom: 500px; right: 150px; transform: scale(0.8); }
+    /* 内容 */
+    .container { width: 100%; height: 100%; padding: 80px 60px; display: flex; flex-direction: column; position: relative; z-index: 10; }
+    .header { text-align: center; margin-bottom: 40px; }
+    .chapter-badge {
+      display: inline-block; background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: white; font-size: 28px; font-weight: 700; padding: 12px 40px; border-radius: 50px;
+      margin-bottom: 25px; box-shadow: 0 8px 25px var(--shadow);
+    }
+    .title { font-family: 'ZCOOL KuaiLe', cursive; font-size: 68px; color: var(--text-primary); margin-bottom: 15px; }
+    .subtitle { font-size: 32px; color: var(--text-secondary); font-weight: 500; }
+    .divider { display: flex; align-items: center; justify-content: center; gap: 20px; margin: 35px 0; }
+    .divider-line { width: 100px; height: 4px; background: linear-gradient(90deg, transparent, var(--accent), transparent); border-radius: 2px; }
+    .divider-icon { font-size: 40px; }
+    .content-card {
+      background: var(--card-bg); border-radius: 35px; padding: 40px; margin-bottom: 30px;
+      box-shadow: 0 12px 35px var(--shadow); border: 3px solid rgba(255, 255, 255, 0.9);
+    }
+    .card-title {
+      font-family: 'ZCOOL KuaiLe', cursive; font-size: 40px; color: var(--accent);
+      margin-bottom: 25px; display: flex; align-items: center; gap: 15px;
+    }
+    .card-icon {
+      width: 55px; height: 55px; background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; color: white;
+    }
+    .feature-list { list-style: none; }
+    .feature-item {
+      display: flex; align-items: flex-start; gap: 18px; margin-bottom: 22px;
+      font-size: 28px; color: var(--text-primary); line-height: 1.65;
+    }
+    .feature-bullet {
+      width: 34px; height: 34px; min-width: 34px; background: linear-gradient(135deg, var(--accent-light), var(--accent));
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 18px; font-weight: bold; margin-top: 4px;
+    }
+    .highlight-box {
+      background: linear-gradient(135deg, rgba(245, 124, 0, 0.12), rgba(255, 183, 77, 0.12));
+      border-radius: 20px; padding: 25px; margin-top: 25px;
+    }
+    .highlight-title { font-weight: 700; color: var(--accent); font-size: 28px; margin-bottom: 15px; }
+    .highlight-text { font-size: 26px; color: var(--text-secondary); line-height: 1.7; }
+    .tip-box {
+      background: linear-gradient(135deg, rgba(245, 124, 0, 0.08), rgba(255, 183, 77, 0.08));
+      border-radius: 25px; padding: 30px; border-left: 6px solid var(--accent); margin-top: 25px;
+    }
+    .tip-label { font-weight: 700; color: var(--accent); font-size: 26px; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+    .tip-text { font-size: 26px; color: var(--text-secondary); line-height: 1.7; }
+    .footer { margin-top: auto; text-align: center; padding-top: 30px; }
+    .source { font-size: 24px; color: var(--text-secondary); opacity: 0.8; }
+    .page-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 55px; height: 55px; background: var(--accent); color: white;
+      font-size: 26px; font-weight: 700; border-radius: 50%; margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <span class="food-icon food-1">🍼</span>
+  <span class="food-icon food-2">🥣</span>
+  <span class="food-icon food-3">🍌</span>
+  <span class="food-icon food-4">🥕</span>
+  <div class="bowl bowl-1"></div>
+  <div class="bowl bowl-2"></div>
+  <div class="sparkle sparkle-1"></div>
+  <div class="sparkle sparkle-2"></div>
+  <div class="sparkle sparkle-3"></div>
+
+  <div class="container">
+    <header class="header">
+      <div class="chapter-badge">第14章</div>
+      <h1 class="title">喂养常识</h1>
+      <p class="subtitle">饮食营养与习惯培养</p>
+    </header>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <span class="divider-icon">🍽️</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="content-card">
+      <h2 class="card-title"><span class="card-icon">🌙</span>晚上不要加餐</h2>
+      <ul class="feature-list">
+        <li class="feature-item"><span class="feature-bullet">✗</span><span>夜宵能量无法消耗，容易造成肥胖</span></li>
+        <li class="feature-item"><span class="feature-bullet">✗</span><span>胃肠消化影响睡眠质量</span></li>
+      </ul>
+      <div class="highlight-box">
+        <div class="highlight-title">💡 戒掉夜宵的方法</div>
+        <div class="highlight-text">① 准备低热量食物 + 睡前故事转移注意力<br>② 将晚餐时间稍微推迟<br>③ 家长以身作则，不在宝宝面前吃夜宵</div>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <h2 class="card-title"><span class="card-icon">🥄</span>鼓励宝宝自己吃饭</h2>
+      <ul class="feature-list">
+        <li class="feature-item"><span class="feature-bullet">✓</span><span>宝宝需要长时间练习，家长要给予宽容</span></li>
+        <li class="feature-item"><span class="feature-bullet">✓</span><span>涂、压、铲、甩都是有价值的学习过程</span></li>
+        <li class="feature-item"><span class="feature-bullet">✓</span><span>准备易清理的食物：饺子、包子、面条</span></li>
+        <li class="feature-item"><span class="feature-bullet">✓</span><span>香蕉、面包切小块让宝宝直接用手拿</span></li>
+      </ul>
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-label">💡 小技巧</div>
+      <p class="tip-text">玩手指画、沙子、黏土等游戏，有助于锻炼手部精细运动，避免把食物当玩具。</p>
+    </div>
+
+    <footer class="footer">
+      <p class="source">《崔玉涛育儿百科》</p>
+      <div class="page-num">4</div>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, height=1920">
+  <title>情绪管理 - 12~14个月</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg-gradient-1: #FCE4EC;
+      --bg-gradient-2: #F8BBD9;
+      --bg-gradient-3: #F48FB1;
+      --accent: #C2185B;
+      --accent-light: #EC407A;
+      --text-primary: #880E4F;
+      --text-secondary: #AD1457;
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --shadow: rgba(194, 24, 91, 0.2);
+    }
+    body {
+      width: 1080px; height: 1920px;
+      font-family: 'Noto Sans SC', sans-serif;
+      background: linear-gradient(150deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 50%, var(--bg-gradient-3) 100%);
+      position: relative; overflow: hidden;
+    }
+    /* 装饰 - 爱心 */
+    .heart { position: absolute; }
+    .heart::before { content: '❤️'; font-size: 50px; opacity: 0.2; }
+    .heart-1 { top: 100px; right: 100px; }
+    .heart-2 { top: 200px; left: 80px; }
+    .heart-2::before { font-size: 35px; }
+    .heart-3 { bottom: 300px; right: 120px; }
+    .heart-3::before { font-size: 40px; }
+    .heart-4 { bottom: 400px; left: 100px; }
+    .heart-4::before { font-size: 30px; }
+    /* 装饰 - 表情 */
+    .emoji-deco { position: absolute; font-size: 45px; opacity: 0.25; }
+    .emoji-1 { top: 350px; left: 50px; }
+    .emoji-2 { top: 700px; right: 60px; }
+    .emoji-3 { bottom: 200px; left: 150px; }
+    /* 装饰 - 波浪线 */
+    .wave-line { position: absolute; width: 200px; height: 30px; }
+    .wave-line svg { width: 100%; height: 100%; }
+    .wave-line path { fill: none; stroke: rgba(194, 24, 91, 0.15); stroke-width: 4; }
+    .wave-1 { top: 500px; left: -30px; }
+    .wave-2 { bottom: 350px; right: -30px; transform: scaleX(-1); }
+    /* 内容 */
+    .container { width: 100%; height: 100%; padding: 80px 60px; display: flex; flex-direction: column; position: relative; z-index: 10; }
+    .header { text-align: center; margin-bottom: 35px; }
+    .chapter-badge {
+      display: inline-block; background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: white; font-size: 28px; font-weight: 700; padding: 12px 40px; border-radius: 50px;
+      margin-bottom: 22px; box-shadow: 0 8px 25px var(--shadow);
+    }
+    .title { font-family: 'ZCOOL KuaiLe', cursive; font-size: 68px; color: var(--text-primary); margin-bottom: 12px; }
+    .subtitle { font-size: 30px; color: var(--text-secondary); font-weight: 500; }
+    .divider { display: flex; align-items: center; justify-content: center; gap: 20px; margin: 30px 0; }
+    .divider-line { width: 100px; height: 4px; background: linear-gradient(90deg, transparent, var(--accent), transparent); border-radius: 2px; }
+    .divider-icon { font-size: 36px; }
+    .content-card {
+      background: var(--card-bg); border-radius: 32px; padding: 35px; margin-bottom: 22px;
+      box-shadow: 0 12px 35px var(--shadow); border: 3px solid rgba(255, 255, 255, 0.9);
+    }
+    .card-title {
+      font-family: 'ZCOOL KuaiLe', cursive; font-size: 36px; color: var(--accent);
+      margin-bottom: 20px; display: flex; align-items: center; gap: 12px;
+    }
+    .card-icon {
+      width: 50px; height: 50px; background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; color: white;
+    }
+    .feature-list { list-style: none; }
+    .feature-item {
+      display: flex; align-items: flex-start; gap: 15px; margin-bottom: 16px;
+      font-size: 25px; color: var(--text-primary); line-height: 1.6;
+    }
+    .feature-bullet {
+      width: 30px; height: 30px; min-width: 30px; background: linear-gradient(135deg, var(--accent-light), var(--accent));
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 15px; font-weight: bold; margin-top: 3px;
+    }
+    .emotion-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px; }
+    .emotion-item {
+      background: rgba(194, 24, 91, 0.08); border-radius: 18px; padding: 18px;
+      text-align: center;
+    }
+    .emotion-emoji { font-size: 36px; margin-bottom: 8px; }
+    .emotion-label { font-size: 22px; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
+    .emotion-desc { font-size: 20px; color: var(--text-secondary); line-height: 1.5; }
+    .tip-box {
+      background: linear-gradient(135deg, rgba(194, 24, 91, 0.08), rgba(236, 64, 122, 0.08));
+      border-radius: 22px; padding: 25px; border-left: 6px solid var(--accent); margin-top: 15px;
+    }
+    .tip-label { font-weight: 700; color: var(--accent); font-size: 24px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+    .tip-text { font-size: 23px; color: var(--text-secondary); line-height: 1.65; }
+    .footer { margin-top: auto; text-align: center; padding-top: 20px; }
+    .source { font-size: 22px; color: var(--text-secondary); opacity: 0.8; }
+    .page-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 52px; height: 52px; background: var(--accent); color: white;
+      font-size: 24px; font-weight: 700; border-radius: 50%; margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="heart heart-1"></div>
+  <div class="heart heart-2"></div>
+  <div class="heart heart-3"></div>
+  <div class="heart heart-4"></div>
+  <span class="emoji-deco emoji-1">😊</span>
+  <span class="emoji-deco emoji-2">🥺</span>
+  <span class="emoji-deco emoji-3">😢</span>
+  <div class="wave-line wave-1"><svg viewBox="0 0 200 30"><path d="M0,15 Q25,0 50,15 T100,15 T150,15 T200,15"/></svg></div>
+  <div class="wave-line wave-2"><svg viewBox="0 0 200 30"><path d="M0,15 Q25,0 50,15 T100,15 T150,15 T200,15"/></svg></div>
+
+  <div class="container">
+    <header class="header">
+      <div class="chapter-badge">第14章</div>
+      <h1 class="title">理解宝宝情绪</h1>
+      <p class="subtitle">情绪特点与应对方法</p>
+    </header>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <span class="divider-icon">💕</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="content-card">
+      <h2 class="card-title"><span class="card-icon">🎭</span>这个阶段的情绪特点</h2>
+      <div class="emotion-grid">
+        <div class="emotion-item">
+          <div class="emotion-emoji">🥰</div>
+          <div class="emotion-label">同情心丰富</div>
+          <div class="emotion-desc">容易受身边人情绪影响，妈妈哭他也哭</div>
+        </div>
+        <div class="emotion-item">
+          <div class="emotion-emoji">😰</div>
+          <div class="emotion-label">害羞焦虑</div>
+          <div class="emotion-desc">见到陌生人躲到大人身后或哭</div>
+        </div>
+        <div class="emotion-item">
+          <div class="emotion-emoji">🤗</div>
+          <div class="emotion-label">依赖父母</div>
+          <div class="emotion-desc">父母离开视线就大哭大叫</div>
+        </div>
+        <div class="emotion-item">
+          <div class="emotion-emoji">😤</div>
+          <div class="emotion-label">非常执拗</div>
+          <div class="emotion-desc">无法容忍"等一等"或被拒绝</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <h2 class="card-title"><span class="card-icon">🙅</span>应对宝宝说"不"</h2>
+      <ul class="feature-list">
+        <li class="feature-item"><span class="feature-bullet">1</span><span>家长自己少说"不"，以身作则</span></li>
+        <li class="feature-item"><span class="feature-bullet">2</span><span>多给宝宝选择的机会，减少否定次数</span></li>
+        <li class="feature-item"><span class="feature-bullet">3</span><span>宝宝说"不"可能只是在学习回应方式</span></li>
+        <li class="feature-item"><span class="feature-bullet">4</span><span>正确引导，让他学会合理表达拒绝</span></li>
+      </ul>
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-label">💡 家长要做到</div>
+      <p class="tip-text">给予更多理解、关爱和鼓励，避免过度保护。宝宝会逐渐学会控制情绪，独自去尝试和探索。</p>
+    </div>
+
+    <footer class="footer">
+      <p class="source">《崔玉涛育儿百科》</p>
+      <div class="page-num">7</div>
+    </footer>
+  </div>
+</body>
+</html>

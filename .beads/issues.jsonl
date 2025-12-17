@@ -1,0 +1,6 @@
+{"id":"cyt-14m","title":"修改海报头部标题：第14章 → 书名《崔玉涛育儿百科》+ 月龄段（12~14个月）","description":"","status":"open","priority":1,"issue_type":"bug","created_at":"2025-12-17T22:54:06.215697137+08:00","updated_at":"2025-12-17T22:54:06.215697137+08:00"}
+{"id":"cyt-2kk","title":"让每张海报布局有差异化，不要全部一样，各有特色","description":"","status":"open","priority":1,"issue_type":"task","created_at":"2025-12-17T22:56:53.647294709+08:00","updated_at":"2025-12-17T22:56:53.647294709+08:00"}
+{"id":"cyt-ad9","title":"修复海报页面居中问题（右侧空白太多，页面偏左）","description":"","status":"open","priority":1,"issue_type":"bug","created_at":"2025-12-17T22:54:23.319444878+08:00","updated_at":"2025-12-17T22:54:23.319444878+08:00"}
+{"id":"cyt-ay6","title":"增加海报可爱元素：添加更多婴儿相关的 SVG/emoji 装饰，让页面更吸引人","description":"","status":"open","priority":1,"issue_type":"task","created_at":"2025-12-17T22:56:48.029716777+08:00","updated_at":"2025-12-17T22:56:48.029716777+08:00"}
+{"id":"cyt-cbi","title":"为海报正文内容找有趣的中文字体（保留标题的 ZCOOL KuaiLe）","description":"","status":"open","priority":1,"issue_type":"task","created_at":"2025-12-17T22:54:11.878126901+08:00","updated_at":"2025-12-17T22:54:11.878126901+08:00"}
+{"id":"cyt-jdr","title":"修复海报页面无法滚动到底部的问题（内容被截断）","description":"","status":"open","priority":1,"issue_type":"bug","created_at":"2025-12-17T22:54:17.563421718+08:00","updated_at":"2025-12-17T22:54:17.563421718+08:00"}

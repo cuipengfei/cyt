@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, height=1920">
+  <title>日常护理 - 12~14个月</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg-gradient-1: #F3E5F5;
+      --bg-gradient-2: #E1BEE7;
+      --bg-gradient-3: #CE93D8;
+      --accent: #7B1FA2;
+      --accent-light: #AB47BC;
+      --text-primary: #4A148C;
+      --text-secondary: #6A1B9A;
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --shadow: rgba(123, 31, 162, 0.2);
+    }
+    body {
+      width: 1080px; height: 1920px;
+      font-family: 'Noto Sans SC', sans-serif;
+      background: linear-gradient(145deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 50%, var(--bg-gradient-3) 100%);
+      position: relative; overflow: hidden;
+    }
+    /* 装饰 - 月亮和星星 */
+    .moon { position: absolute; width: 100px; height: 100px; border-radius: 50%; background: rgba(255, 236, 179, 0.5); top: 100px; right: 100px; box-shadow: inset -15px -10px 0 rgba(255, 224, 130, 0.8); }
+    .star-shape { position: absolute; color: rgba(255, 215, 0, 0.4); font-size: 30px; }
+    .star-1 { top: 80px; right: 230px; }
+    .star-2 { top: 180px; right: 60px; font-size: 20px; }
+    .star-3 { top: 220px; right: 250px; font-size: 25px; }
+    /* 装饰 - 泡泡 */
+    .bubble { position: absolute; border-radius: 50%; background: linear-gradient(135deg, rgba(255,255,255,0.4), rgba(206,147,216,0.2)); }
+    .bubble-1 { width: 80px; height: 80px; top: 450px; left: 50px; }
+    .bubble-2 { width: 50px; height: 50px; top: 600px; left: 120px; }
+    .bubble-3 { width: 100px; height: 100px; bottom: 300px; right: 60px; }
+    .bubble-4 { width: 60px; height: 60px; bottom: 400px; right: 150px; }
+    /* 装饰 - Z字符（睡眠） */
+    .zzz { position: absolute; font-family: 'ZCOOL KuaiLe', cursive; color: rgba(123, 31, 162, 0.15); }
+    .zzz-1 { top: 350px; right: 80px; font-size: 60px; }
+    .zzz-2 { top: 380px; right: 140px; font-size: 45px; }
+    .zzz-3 { top: 400px; right: 180px; font-size: 35px; }
+    /* 内容 */
+    .container { width: 100%; height: 100%; padding: 80px 60px; display: flex; flex-direction: column; position: relative; z-index: 10; }
+    .header { text-align: center; margin-bottom: 40px; }
+    .chapter-badge {
+      display: inline-block; background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: white; font-size: 28px; font-weight: 700; padding: 12px 40px; border-radius: 50px;
+      margin-bottom: 25px; box-shadow: 0 8px 25px var(--shadow);
+    }
+    .title { font-family: 'ZCOOL KuaiLe', cursive; font-size: 68px; color: var(--text-primary); margin-bottom: 15px; }
+    .subtitle { font-size: 32px; color: var(--text-secondary); font-weight: 500; }
+    .divider { display: flex; align-items: center; justify-content: center; gap: 20px; margin: 35px 0; }
+    .divider-line { width: 100px; height: 4px; background: linear-gradient(90deg, transparent, var(--accent), transparent); border-radius: 2px; }
+    .divider-icon { font-size: 40px; }
+    .content-card {
+      background: var(--card-bg); border-radius: 35px; padding: 40px; margin-bottom: 25px;
+      box-shadow: 0 12px 35px var(--shadow); border: 3px solid rgba(255, 255, 255, 0.9);
+    }
+    .card-title {
+      font-family: 'ZCOOL KuaiLe', cursive; font-size: 38px; color: var(--accent);
+      margin-bottom: 22px; display: flex; align-items: center; gap: 12px;
+    }
+    .card-icon {
+      width: 52px; height: 52px; background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; color: white;
+    }
+    .feature-list { list-style: none; }
+    .feature-item {
+      display: flex; align-items: flex-start; gap: 16px; margin-bottom: 18px;
+      font-size: 26px; color: var(--text-primary); line-height: 1.65;
+    }
+    .feature-bullet {
+      width: 30px; height: 30px; min-width: 30px; background: linear-gradient(135deg, var(--accent-light), var(--accent));
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 16px; font-weight: bold; margin-top: 4px;
+    }
+    .card-text { font-size: 26px; color: var(--text-primary); line-height: 1.7; }
+    .tip-box {
+      background: linear-gradient(135deg, rgba(123, 31, 162, 0.08), rgba(171, 71, 188, 0.08));
+      border-radius: 25px; padding: 28px; border-left: 6px solid var(--accent); margin-top: 20px;
+    }
+    .tip-label { font-weight: 700; color: var(--accent); font-size: 26px; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+    .tip-text { font-size: 24px; color: var(--text-secondary); line-height: 1.7; }
+    .footer { margin-top: auto; text-align: center; padding-top: 25px; }
+    .source { font-size: 24px; color: var(--text-secondary); opacity: 0.8; }
+    .page-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 55px; height: 55px; background: var(--accent); color: white;
+      font-size: 26px; font-weight: 700; border-radius: 50%; margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="moon"></div>
+  <span class="star-shape star-1">✦</span>
+  <span class="star-shape star-2">✦</span>
+  <span class="star-shape star-3">✦</span>
+  <div class="bubble bubble-1"></div>
+  <div class="bubble bubble-2"></div>
+  <div class="bubble bubble-3"></div>
+  <div class="bubble bubble-4"></div>
+  <span class="zzz zzz-1">Z</span>
+  <span class="zzz zzz-2">Z</span>
+  <span class="zzz zzz-3">z</span>
+
+  <div class="container">
+    <header class="header">
+      <div class="chapter-badge">第14章</div>
+      <h1 class="title">日常护理</h1>
+      <p class="subtitle">睡眠与生活习惯培养</p>
+    </header>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <span class="divider-icon">🌙</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="content-card">
+      <h2 class="card-title"><span class="card-icon">😴</span>关注睡眠规律</h2>
+      <ul class="feature-list">
+        <li class="feature-item"><span class="feature-bullet">●</span><span>白天通常睡两觉：上午、下午各1小时左右</span></li>
+        <li class="feature-item"><span class="feature-bullet">●</span><span>有些宝宝只睡一觉，时长2~3小时</span></li>
+        <li class="feature-item"><span class="feature-bullet">●</span><span>培养规律作息：早上按时起床，晚上按时入睡</span></li>
+        <li class="feature-item"><span class="feature-bullet">●</span><span>白天让宝宝自由活动，适当增加运动量</span></li>
+        <li class="feature-item"><span class="feature-bullet">●</span><span>出现疲劳信号时及时哄睡（打哈欠、揉眼睛）</span></li>
+      </ul>
+    </div>
+
+    <div class="content-card">
+      <h2 class="card-title"><span class="card-icon">🥛</span>习惯使用杯子</h2>
+      <p class="card-text" style="margin-bottom: 18px;">长时间使用奶瓶可能影响牙齿健康发育：</p>
+      <ul class="feature-list">
+        <li class="feature-item"><span class="feature-bullet">1</span><span>耐心引导，不要训斥失败的宝宝</span></li>
+        <li class="feature-item"><span class="feature-bullet">2</span><span>带宝宝选择自己喜欢的杯子</span></li>
+        <li class="feature-item"><span class="feature-bullet">3</span><span>爸爸妈妈多示范如何用杯子喝水</span></li>
+        <li class="feature-item"><span class="feature-bullet">4</span><span>奶瓶可以作为玩具保留</span></li>
+      </ul>
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-label">💡 夜醒处理</div>
+      <p class="tip-text">宝宝半夜醒来，不要马上开灯或与他说话，尽量让他自己再次入睡，或轻拍帮助重新入睡。</p>
+    </div>
+
+    <footer class="footer">
+      <p class="source">《崔玉涛育儿百科》</p>
+      <div class="page-num">5</div>
+    </footer>
+  </div>
+</body>
+</html>

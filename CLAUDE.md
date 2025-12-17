@@ -2,6 +2,10 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+**Note**: This project uses [bd (beads)](https://github.com/steveyegge/beads)
+for issue tracking. Use `bd` commands instead of markdown TODOs.
+See AGENTS.md for workflow details.
+
 ## 项目概述
 
 PDF 处理工具项目，用于从《崔玉涛育儿百科》等扫描版 PDF 中提取章节并转换为 Markdown。
@@ -28,7 +32,7 @@ python src/pdf_utils.py <pdf_path> --extract 10 20 out.pdf   # 提取第10-20页
 4. **生成 Markdown** - 根据图片内容手动编写或修正 Markdown
 
 **注意：不要使用 tesseract OCR**，直接用 Claude 读取 PNG 图片效果更好。
-Hey. 
+
 ## 代码架构
 
 ```

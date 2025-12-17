@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, height=1920">
+  <title>走路问题 - 12~14个月</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg-gradient-1: #E8F5E9;
+      --bg-gradient-2: #C8E6C9;
+      --bg-gradient-3: #A5D6A7;
+      --accent: #2E7D32;
+      --accent-light: #66BB6A;
+      --text-primary: #1B5E20;
+      --text-secondary: #388E3C;
+      --card-bg: rgba(255, 255, 255, 0.9);
+      --shadow: rgba(46, 125, 50, 0.2);
+    }
+    body {
+      width: 1080px; height: 1920px;
+      font-family: 'Noto Sans SC', sans-serif;
+      background: linear-gradient(155deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 50%, var(--bg-gradient-3) 100%);
+      position: relative; overflow: hidden;
+    }
+    /* 装饰 - 小草 */
+    .grass { position: absolute; bottom: 0; left: 0; width: 100%; height: 150px; }
+    .grass-blade {
+      position: absolute; bottom: 0; width: 8px; border-radius: 50% 50% 0 0;
+      background: linear-gradient(to top, var(--accent), var(--accent-light));
+    }
+    .grass-blade:nth-child(1) { left: 5%; height: 80px; transform: rotate(-5deg); }
+    .grass-blade:nth-child(2) { left: 8%; height: 100px; transform: rotate(3deg); }
+    .grass-blade:nth-child(3) { left: 12%; height: 70px; transform: rotate(-8deg); }
+    .grass-blade:nth-child(4) { left: 88%; height: 90px; transform: rotate(5deg); }
+    .grass-blade:nth-child(5) { left: 92%; height: 75px; transform: rotate(-3deg); }
+    .grass-blade:nth-child(6) { left: 95%; height: 85px; transform: rotate(7deg); }
+    /* 装饰 - 小脚丫路径 */
+    .footstep { position: absolute; opacity: 0.15; }
+    .footstep svg { width: 50px; fill: var(--accent); }
+    .footstep-1 { top: 250px; left: 150px; transform: rotate(-30deg); }
+    .footstep-2 { top: 320px; left: 220px; transform: rotate(-20deg); }
+    .footstep-3 { top: 400px; left: 180px; transform: rotate(-35deg); }
+    /* 装饰 - 叶子 */
+    .leaf { position: absolute; width: 40px; height: 60px; background: rgba(102, 187, 106, 0.3); border-radius: 0 100% 0 100%; }
+    .leaf-1 { top: 100px; right: 80px; transform: rotate(45deg); }
+    .leaf-2 { top: 180px; right: 150px; transform: rotate(30deg) scale(0.7); }
+    .leaf-3 { top: 900px; left: 50px; transform: rotate(-45deg) scale(0.8); }
+    .leaf-4 { bottom: 350px; right: 60px; transform: rotate(60deg) scale(0.9); }
+    /* 内容 */
+    .container { width: 100%; height: 100%; padding: 80px 60px; display: flex; flex-direction: column; position: relative; z-index: 10; }
+    .header { text-align: center; margin-bottom: 40px; }
+    .chapter-badge {
+      display: inline-block; background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: white; font-size: 28px; font-weight: 700; padding: 12px 40px; border-radius: 50px;
+      margin-bottom: 25px; box-shadow: 0 8px 25px var(--shadow);
+    }
+    .title { font-family: 'ZCOOL KuaiLe', cursive; font-size: 68px; color: var(--text-primary); margin-bottom: 15px; }
+    .subtitle { font-size: 32px; color: var(--text-secondary); font-weight: 500; }
+    .divider { display: flex; align-items: center; justify-content: center; gap: 20px; margin: 30px 0; }
+    .divider-line { width: 100px; height: 4px; background: linear-gradient(90deg, transparent, var(--accent), transparent); border-radius: 2px; }
+    .divider-icon { font-size: 36px; }
+    .content-card {
+      background: var(--card-bg); border-radius: 35px; padding: 35px; margin-bottom: 20px;
+      box-shadow: 0 12px 35px var(--shadow); border: 3px solid rgba(255, 255, 255, 0.9);
+    }
+    .card-title {
+      font-family: 'ZCOOL KuaiLe', cursive; font-size: 36px; color: var(--accent);
+      margin-bottom: 20px; display: flex; align-items: center; gap: 12px;
+    }
+    .card-icon {
+      width: 50px; height: 50px; background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; color: white;
+    }
+    .card-text { font-size: 26px; color: var(--text-primary); line-height: 1.7; }
+    .highlight { color: var(--accent); font-weight: 600; }
+    .tip-box {
+      background: linear-gradient(135deg, rgba(46, 125, 50, 0.1), rgba(102, 187, 106, 0.1));
+      border-radius: 25px; padding: 30px; border-left: 6px solid var(--accent); margin-top: 15px;
+    }
+    .tip-label { font-weight: 700; color: var(--accent); font-size: 26px; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+    .tip-text { font-size: 24px; color: var(--text-secondary); line-height: 1.7; }
+    .footer { margin-top: auto; text-align: center; padding-top: 25px; }
+    .source { font-size: 24px; color: var(--text-secondary); opacity: 0.8; }
+    .page-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 55px; height: 55px; background: var(--accent); color: white;
+      font-size: 26px; font-weight: 700; border-radius: 50%; margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="leaf leaf-1"></div>
+  <div class="leaf leaf-2"></div>
+  <div class="leaf leaf-3"></div>
+  <div class="leaf leaf-4"></div>
+  <div class="footstep footstep-1"><svg viewBox="0 0 100 140"><ellipse cx="50" cy="90" rx="35" ry="50"/><circle cx="25" cy="25" r="15"/><circle cx="50" cy="15" r="13"/><circle cx="75" cy="25" r="15"/></svg></div>
+  <div class="footstep footstep-2"><svg viewBox="0 0 100 140"><ellipse cx="50" cy="90" rx="35" ry="50"/><circle cx="25" cy="25" r="15"/><circle cx="50" cy="15" r="13"/><circle cx="75" cy="25" r="15"/></svg></div>
+  <div class="footstep footstep-3"><svg viewBox="0 0 100 140"><ellipse cx="50" cy="90" rx="35" ry="50"/><circle cx="25" cy="25" r="15"/><circle cx="50" cy="15" r="13"/><circle cx="75" cy="25" r="15"/></svg></div>
+  <div class="grass">
+    <div class="grass-blade"></div><div class="grass-blade"></div><div class="grass-blade"></div>
+    <div class="grass-blade"></div><div class="grass-blade"></div><div class="grass-blade"></div>
+  </div>
+
+  <div class="container">
+    <header class="header">
+      <div class="chapter-badge">第14章</div>
+      <h1 class="title">走路的问题</h1>
+      <p class="subtitle">学步期常见问题与引导</p>
+    </header>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <span class="divider-icon">👣</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="content-card">
+      <h2 class="card-title"><span class="card-icon">🏃</span>走路爱摔跤</h2>
+      <p class="card-text">原因：<span class="highlight">平衡能力不够</span>或<span class="highlight">注意力不集中</span>。宝宝被新鲜事物吸引时容易忘记正在走路。家长不要着急，多给宝宝时间发展平衡能力。</p>
+    </div>
+
+    <div class="content-card">
+      <h2 class="card-title"><span class="card-icon">💥</span>走路东跌西撞</h2>
+      <p class="card-text">可能原因：1岁宝宝仍是<span class="highlight">远视眼</span>，视力在逐渐发育；注意力无法同时放在几件事上；掌控身体协调的能力还不够。</p>
+    </div>
+
+    <div class="content-card">
+      <h2 class="card-title"><span class="card-icon">🦶</span>踮脚走路</h2>
+      <p class="card-text">这与<span class="highlight">足跟腱发育</span>有关，伸肌和屈肌张力不同。对刚学走路的宝宝来说是正常现象，会随大运动发展慢慢恢复正常。</p>
+    </div>
+
+    <div class="content-card">
+      <h2 class="card-title"><span class="card-icon">🔙</span>恢复爬行</h2>
+      <p class="card-text">可能是为了避免摔跤、正在学习其他新技能、生病前征兆或身体疲惫。如宝宝完全不想走或不能站直，需就医检查。</p>
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-label">⚠️ 崔医生提醒</div>
+      <p class="tip-text">如果宝宝1岁半以后还经常踮脚走路，建议带他到医院检查，可能预示下肢肌张力问题。</p>
+    </div>
+
+    <footer class="footer">
+      <p class="source">《崔玉涛育儿百科》</p>
+      <div class="page-num">3</div>
+    </footer>
+  </div>
+</body>
+</html>
