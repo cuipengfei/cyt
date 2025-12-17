@@ -26,8 +26,17 @@ async def convert_html_to_png(html_path: Path, output_path: Path, width: int = 1
         # 等待字体加载
         await page.wait_for_timeout(1000)
 
-        # 截图
-        await page.screenshot(path=str(output_path), full_page=False)
+        # 获取 poster-container 的实际高度
+        container = page.locator('.poster-container')
+        box = await container.bounding_box()
+
+        if box and box['height'] > height:
+            # 如果内容超出视口，调整视口高度
+            await page.set_viewport_size({'width': width, 'height': int(box['height'])})
+            await page.wait_for_timeout(500)
+
+        # 截取 poster-container 元素
+        await container.screenshot(path=str(output_path))
 
         await browser.close()
         print(f"✓ 已生成: {output_path.name}")
