@@ -163,7 +163,7 @@ output/posters/chapter_XX/
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=1080">
+  <meta name="viewport" content="width=2160">
   <title>主题名 - XX~XX个月</title>
   <link rel="stylesheet" href="styles/base.css">
   <style>
@@ -180,11 +180,11 @@ output/posters/chapter_XX/
       background: linear-gradient(180deg, #FFF0F5 0%, #FFE4EC 100%);
     }
 
-    /* 3. 装饰元素（可选） */
+    /* 3. 装饰元素（可选，注意尺寸要匹配 2160px） */
     .deco-circle { ... }
 
     /* 4. 【关键】布局差异化样式 */
-    /* 这里定义该海报独特的布局结构 */
+    /* 所有 px 值基于 2160px 宽度设计 */
     /* 参考下方"布局差异化原则" */
   </style>
 </head>
@@ -328,7 +328,7 @@ data/                   # 原始 PDF 文件（不上传 GitHub）
 - 紫色系：`#7B1FA2` / `#E1BEE7` / `#F3E5F5`
 
 ### CSS 类说明
-- `.poster-container`：海报主容器（1080x1920+）
+- `.poster-container`：海报主容器（2160x3840+，高 DPI 移动端优化）
 - `.poster-bg`：背景层（绝对定位，z-index: 0）
 - `.content-layer`：内容层（z-index: 10）
 - `.section-card`：内容卡片
@@ -341,6 +341,8 @@ data/                   # 原始 PDF 文件（不上传 GitHub）
 - 大型 PDF 文件存放在 `data/` 目录，已在 `.gitignore` 中排除
 - 生成 PNG 前确保安装了 `fonts-noto-color-emoji`，否则 emoji 会显示为方框
 - 使用 `frontend-design` skill 可获得更好的设计指导
+- **高 DPI 设计**：海报使用 2160px 宽度 + 大字体（正文 88px），在手机微信查看时文字清晰易读
+- 所有内嵌 CSS 的 px 值都基于 2160px 设计，新建海报时注意保持比例
 
 ## 第 14 章实战经验总结
 
