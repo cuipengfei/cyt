@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=1080">
+  <meta name="viewport" content="width=2160">
   <title>体检指南 - 12~14个月</title>
   <link rel="stylesheet" href="styles/base.css">
   <style>
@@ -17,20 +17,21 @@
     .poster-bg {
       background: #E3F2FD;
       background-image:
-        linear-gradient(#BBDEFB 2px, transparent 2px),
-        linear-gradient(90deg, #BBDEFB 2px, transparent 2px);
-      background-size: 40px 40px;
+        linear-gradient(#BBDEFB 4px, transparent 4px),
+        linear-gradient(90deg, #BBDEFB 4px, transparent 4px);
+      background-size: 80px 80px;
     }
 
     /* 装饰：背景心电图波纹 */
     .ecg-line {
       position: absolute;
       width: 100%;
-      height: 200px;
+      height: 400px;
       top: 50%;
       opacity: 0.2;
       background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 100" fill="none" stroke="%231565C0" stroke-width="2"><path d="M0,50 L50,50 L70,10 L90,90 L110,50 L500,50"/></svg>');
       background-repeat: repeat-x;
+      background-size: auto 100%;
     }
 
     /* 装饰：医疗十字 */
@@ -38,65 +39,65 @@
       position: absolute;
       color: rgba(255, 255, 255, 0.8);
       font-weight: bold;
-      font-size: 100px;
+      font-size: 200px;
       animation: float 6s ease-in-out infinite;
-      text-shadow: 0 0 10px #90CAF9;
+      text-shadow: 0 0 20px #90CAF9;
     }
-    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
-    .p1 { top: 100px; right: 80px; font-size: 150px; color: rgba(66, 165, 245, 0.3); }
-    .p2 { bottom: 300px; left: 60px; font-size: 80px; color: rgba(66, 165, 245, 0.3); animation-delay: 2s; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-40px); } }
+    .p1 { top: 200px; right: 160px; font-size: 300px; color: rgba(66, 165, 245, 0.3); }
+    .p2 { bottom: 600px; left: 120px; font-size: 160px; color: rgba(66, 165, 245, 0.3); animation-delay: 2s; }
 
     /* 标题定制 */
     h1.main-title {
       color: #0D47A1;
-      border-bottom: 4px solid #1976D2;
+      border-bottom: 8px solid #1976D2;
       display: inline-block;
-      padding-bottom: 10px;
+      padding-bottom: 20px;
     }
-    .book-info { color: var(--primary); background: rgba(255,255,255,0.9); border: 1px solid #90CAF9; }
+    .book-info { color: var(--primary); background: rgba(255,255,255,0.9); border: 2px solid #90CAF9; }
 
     /* 仪表盘网格布局 */
     .dashboard-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 30px;
+      gap: 60px;
       background: white;
-      padding: 30px;
-      border-radius: 20px;
-      box-shadow: 0 10px 30px rgba(21, 101, 192, 0.1);
-      border: 1px solid #BBDEFB;
+      padding: 60px;
+      border-radius: 40px;
+      box-shadow: 0 20px 60px rgba(21, 101, 192, 0.1);
+      border: 2px solid #BBDEFB;
     }
 
     /* 模拟文件夹标签 */
     .dashboard-grid::before {
       content: '';
       position: absolute;
-      top: -15px;
-      left: 50px;
-      width: 150px;
-      height: 30px;
+      top: -30px;
+      left: 100px;
+      width: 300px;
+      height: 60px;
       background: #1976D2;
-      border-radius: 10px 10px 0 0;
+      border-radius: 20px 20px 0 0;
     }
 
     /* 内部卡片 */
     .chart-panel {
       background: #F5FBFD;
-      border: 2px solid #E1F5FE;
-      border-radius: 15px;
-      padding: 25px;
+      border: 4px solid #E1F5FE;
+      border-radius: 30px;
+      padding: 50px;
     }
 
     .chart-title {
       color: #0277BD;
-      font-size: 28px;
+      font-size: 56px;
       font-weight: bold;
-      margin-bottom: 15px;
-      border-bottom: 2px dashed #B3E5FC;
-      padding-bottom: 10px;
+      margin-bottom: 30px;
+      border-bottom: 4px dashed #B3E5FC;
+      padding-bottom: 20px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 20px;
     }
 
     /* 列表定制 */
@@ -104,7 +105,7 @@
       content: '✔';
       color: #039BE5;
       font-weight: bold;
-      top: 5px;
+      top: 10px;
     }
 
     /* 重点列表 */
@@ -122,11 +123,11 @@
     /* 底部医生卡片 */
     .doctor-note {
       background: #E1F5FE;
-      border-left: 10px solid #039BE5;
-      padding: 30px;
-      margin-top: 30px;
-      border-radius: 0 20px 20px 0;
-      box-shadow: 5px 5px 15px rgba(0,0,0,0.05);
+      border-left: 20px solid #039BE5;
+      padding: 60px;
+      margin-top: 60px;
+      border-radius: 0 40px 40px 0;
+      box-shadow: 10px 10px 30px rgba(0,0,0,0.05);
     }
   </style>
 </head>
@@ -139,10 +140,10 @@
     </div>
 
     <div class="content-layer">
-      <header style="text-align: center; margin-bottom: 60px;">
+      <header style="text-align: center; margin-bottom: 100px;">
         <div class="book-info">《崔玉涛育儿百科》 12 ~ 14 个月</div>
         <h1 class="main-title">宝宝1岁体检指南</h1>
-        <div style="font-size: 32px; color: var(--text); font-family: 'ZCOOL XiaoWei', serif;">
+        <div style="font-size: 64px; color: var(--text); font-family: 'ZCOOL XiaoWei', serif;">
           定期体检，守护健康成长 🛡️
         </div>
       </header>

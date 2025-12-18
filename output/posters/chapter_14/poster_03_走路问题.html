@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=1080">
+  <meta name="viewport" content="width=2160">
   <title>走路问题 - 12~14个月</title>
   <link rel="stylesheet" href="styles/base.css">
   <style>
@@ -23,8 +23,8 @@
       position: absolute;
       bottom: 0;
       width: 100%;
-      height: 120px;
-      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 120" preserveAspectRatio="none"><path d="M0,120 L0,60 Q30,20 60,60 T120,60 T180,60 T240,60 T300,60 T360,60 T420,60 T480,60 T540,60 T600,60 T660,60 T720,60 T780,60 T840,60 T900,60 T960,60 T1020,60 T1080,60 L1080,120 Z" fill="%2381C784"/></svg>');
+      height: 240px;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2160 240" preserveAspectRatio="none"><path d="M0,240 L0,120 Q60,40 120,120 T240,120 T360,120 T480,120 T600,120 T720,120 T840,120 T960,120 T1080,120 T1200,120 T1320,120 T1440,120 T1560,120 T1680,120 T1800,120 T1920,120 T2040,120 T2160,120 L2160,240 Z" fill="%2381C784"/></svg>');
     }
 
     /* 装饰：小脚丫路径 */
@@ -38,23 +38,23 @@
     }
     .step {
       position: absolute;
-      font-size: 60px;
+      font-size: 120px;
       opacity: 0.2;
       transform: rotate(20deg);
       filter: grayscale(100%) opacity(0.3) drop-shadow(0 0 0 green);
     }
-    .s1 { top: 200px; left: 100px; transform: rotate(-15deg); }
-    .s2 { top: 350px; left: 200px; transform: rotate(15deg); }
-    .s3 { top: 500px; left: 150px; transform: rotate(-10deg); }
+    .s1 { top: 400px; left: 200px; transform: rotate(-15deg); }
+    .s2 { top: 700px; left: 400px; transform: rotate(15deg); }
+    .s3 { top: 1000px; left: 300px; transform: rotate(-10deg); }
 
     /* 标题定制 */
-    h1.main-title { color: #2E7D32; text-shadow: 2px 2px 0px #A5D6A7; }
-    .book-info { color: var(--text); border: 2px solid #4CAF50; background: #fff; }
+    h1.main-title { color: #2E7D32; text-shadow: 4px 4px 0px #A5D6A7; }
+    .book-info { color: var(--text); border: 4px solid #4CAF50; background: #fff; }
 
     /* 路径布局 */
     .path-container {
       position: relative;
-      padding: 0 40px;
+      padding: 0 80px;
     }
 
     /* 蜿蜒小路背景 */
@@ -63,10 +63,10 @@
       position: absolute;
       top: 0;
       left: 50%;
-      width: 600px;
+      width: 1200px;
       height: 100%;
       transform: translateX(-50%);
-      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1200" fill="none" stroke="%23A5D6A7" stroke-width="40" stroke-dasharray="20 20"><path d="M300,0 Q600,300 300,600 T300,1200" opacity="0.5"/></svg>');
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 2400" fill="none" stroke="%23A5D6A7" stroke-width="80" stroke-dasharray="40 40"><path d="M600,0 Q1200,600 600,1200 T600,2400" opacity="0.5"/></svg>');
       background-repeat: no-repeat;
       background-size: cover;
       z-index: 0;
@@ -75,45 +75,45 @@
     .path-stop {
       position: relative;
       background: rgba(255, 255, 255, 0.95);
-      border-radius: 30px;
-      padding: 30px;
-      margin-bottom: 60px;
+      border-radius: 60px;
+      padding: 60px;
+      margin-bottom: 120px;
       width: 70%;
-      border: 5px solid #81C784;
-      box-shadow: 0 10px 20px rgba(46, 125, 50, 0.1);
+      border: 10px solid #81C784;
+      box-shadow: 0 20px 40px rgba(46, 125, 50, 0.1);
       z-index: 1;
     }
 
     /* 左右交替 */
     .path-stop:nth-child(odd) {
       margin-left: 0;
-      border-radius: 30px 30px 30px 0;
+      border-radius: 60px 60px 60px 0;
     }
     .path-stop:nth-child(even) {
       margin-left: auto;
-      border-radius: 30px 30px 0 30px;
+      border-radius: 60px 60px 0 60px;
       border-color: #66BB6A;
     }
 
     /* 路标标题 */
     .stop-title {
-      font-size: 28px;
+      font-size: 56px;
       color: #2E7D32;
       font-weight: bold;
-      margin-bottom: 15px;
+      margin-bottom: 30px;
       display: flex;
       align-items: center;
-      gap: 15px;
+      gap: 30px;
     }
     .stop-icon {
       background: #E8F5E9;
-      width: 50px;
-      height: 50px;
+      width: 100px;
+      height: 100px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 28px;
+      font-size: 56px;
     }
 
     /* 列表定制 */
@@ -137,10 +137,10 @@
     </div>
 
     <div class="content-layer">
-      <header style="text-align: center; margin-bottom: 60px;">
+      <header style="text-align: center; margin-bottom: 120px;">
         <div class="book-info">《崔玉涛育儿百科》 12 ~ 14 个月</div>
         <h1 class="main-title">走路的问题</h1>
-        <div style="font-size: 32px; color: var(--text); font-family: 'ZCOOL XiaoWei', serif;">
+        <div style="font-size: 64px; color: var(--text); font-family: 'ZCOOL XiaoWei', serif;">
           跌跌撞撞，是成长的必经之路 🏃
         </div>
       </header>

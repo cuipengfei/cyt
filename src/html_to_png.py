@@ -12,13 +12,21 @@ import asyncio
 from pathlib import Path
 
 
-async def convert_html_to_png(html_path: Path, output_path: Path, width: int = 1080, height: int = 1920):
-    """将单个 HTML 文件转换为 PNG"""
+async def convert_html_to_png(html_path: Path, output_path: Path, width: int = 2160, height: int = 3200):
+    """
+    将单个 HTML 文件转换为 PNG
+
+    默认 2160px 宽度（@2x Retina），手机上查看文字清晰
+    """
     from playwright.async_api import async_playwright
 
     async with async_playwright() as p:
+        # 使用 device_scale_factor=1 确保像素精确
         browser = await p.chromium.launch()
-        page = await browser.new_page(viewport={'width': width, 'height': height})
+        page = await browser.new_page(
+            viewport={'width': width, 'height': height},
+            device_scale_factor=1  # 确保 1:1 像素输出
+        )
 
         # 加载本地 HTML 文件
         await page.goto(f'file://{html_path.absolute()}')

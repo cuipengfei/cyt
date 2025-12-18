@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=1080">
+  <meta name="viewport" content="width=2160">
   <title>了解宝宝 - 12~14个月</title>
   <link rel="stylesheet" href="styles/base.css">
   <style>
@@ -18,25 +18,25 @@
       background: linear-gradient(180deg, #FFF0F5 0%, #FFE4EC 100%);
     }
 
-    /* 定制装饰元素 - 纯 CSS 绘制 */
+    /* 定制装饰元素 - 2160px 版本 */
     .deco-circle {
       position: absolute;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.4);
       backdrop-filter: blur(5px);
     }
-    .c1 { width: 400px; height: 400px; top: -100px; right: -100px; background: radial-gradient(circle, var(--accent), transparent); }
-    .c2 { width: 300px; height: 300px; bottom: 200px; left: -100px; background: radial-gradient(circle, var(--secondary), transparent); }
+    .c1 { width: 800px; height: 800px; top: -200px; right: -200px; background: radial-gradient(circle, var(--accent), transparent); }
+    .c2 { width: 600px; height: 600px; bottom: 400px; left: -200px; background: radial-gradient(circle, var(--secondary), transparent); }
 
     /* 标题样式定制 */
     h1.main-title { color: var(--text); }
-    .book-info { color: var(--primary); border: 2px solid var(--primary); }
+    .book-info { color: var(--primary); border: 4px solid var(--primary); }
 
-    /* 时间轴布局 - 替换原有卡片样式 */
+    /* 时间轴布局 - 2160px 版本 */
     .timeline-container {
       position: relative;
-      padding: 20px 0;
-      max-width: 900px;
+      padding: 40px 0;
+      max-width: 1800px;
       margin: 0 auto;
     }
 
@@ -47,26 +47,26 @@
       top: 0;
       bottom: 0;
       left: 50%;
-      width: 4px;
+      width: 8px;
       background: var(--secondary);
       transform: translateX(-50%);
-      border-radius: 2px;
+      border-radius: 4px;
       background-image: linear-gradient(to bottom, var(--primary) 50%, rgba(255,255,255,0) 0%);
       background-position: right;
-      background-size: 10px 20px;
+      background-size: 20px 40px;
       background-repeat: repeat-y;
     }
 
     /* 时间轴节点 */
     .timeline-item {
       position: relative;
-      width: 45%;
-      margin-bottom: 40px;
+      width: 44%;
+      margin-bottom: 80px;
       background: rgba(255, 255, 255, 0.9);
-      padding: 25px;
-      border-radius: 20px;
-      box-shadow: 0 5px 15px rgba(255, 107, 157, 0.15);
-      border: 3px solid #fff;
+      padding: 50px;
+      border-radius: 40px;
+      box-shadow: 0 10px 30px rgba(255, 107, 157, 0.15);
+      border: 6px solid #fff;
     }
 
     /* 左侧节点 */
@@ -78,27 +78,27 @@
     .timeline-item:nth-child(odd)::after {
       content: '👶';
       position: absolute;
-      right: -67px; /* 50% width + gap */
-      top: 20px;
-      width: 40px;
-      height: 40px;
+      right: -134px;
+      top: 40px;
+      width: 80px;
+      height: 80px;
       background: #fff;
       border-radius: 50%;
-      border: 3px solid var(--primary);
+      border: 6px solid var(--primary);
       z-index: 2;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: 40px;
     }
     /* 连接线 - 左侧 */
     .timeline-item:nth-child(odd)::before {
       content: '';
       position: absolute;
-      right: -45px;
-      top: 40px;
-      width: 45px;
-      height: 2px;
+      right: -90px;
+      top: 80px;
+      width: 90px;
+      height: 4px;
       background: var(--primary);
     }
 
@@ -111,58 +111,58 @@
     .timeline-item:nth-child(even)::after {
       content: '✨';
       position: absolute;
-      left: -67px;
-      top: 20px;
-      width: 40px;
-      height: 40px;
+      left: -134px;
+      top: 40px;
+      width: 80px;
+      height: 80px;
       background: #fff;
       border-radius: 50%;
-      border: 3px solid var(--primary);
+      border: 6px solid var(--primary);
       z-index: 2;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: 40px;
     }
     /* 连接线 - 右侧 */
     .timeline-item:nth-child(even)::before {
       content: '';
       position: absolute;
-      left: -45px;
-      top: 40px;
-      width: 45px;
-      height: 2px;
+      left: -90px;
+      top: 80px;
+      width: 90px;
+      height: 4px;
       background: var(--primary);
     }
 
     .timeline-title {
-      font-size: 28px;
+      font-size: 64px;
       color: var(--primary);
       font-weight: bold;
-      margin-bottom: 15px;
+      margin-bottom: 30px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 20px;
     }
 
-    /* 提示框定制 - 底部全宽 */
+    /* 提示框定制 */
     .tip-box {
       background: #FFF9C4;
-      border: 3px dashed #FBC02D;
-      border-radius: 30px;
-      padding: 40px;
-      margin-top: 40px;
+      border: 6px dashed #FBC02D;
+      border-radius: 60px;
+      padding: 80px;
+      margin-top: 80px;
       position: relative;
       z-index: 2;
     }
     .tip-title {
       color: #F57F17;
       font-family: 'ZCOOL XiaoWei', serif;
-      font-size: 36px;
-      margin-bottom: 15px;
+      font-size: 72px;
+      margin-bottom: 30px;
     }
 
-    /* 列表图标定制 - 保持之前的修复 */
+    /* 列表图标定制 */
     ul.cute-list li:nth-child(1)::before { content: '👣'; }
     ul.cute-list li:nth-child(2)::before { content: '🗣️'; }
     ul.cute-list li:nth-child(3)::before { content: '🤏'; }
@@ -177,12 +177,12 @@
     /* 底部脚印装饰 */
     .footprint-container {
       position: absolute;
-      bottom: 50px;
-      right: 50px;
+      bottom: 100px;
+      right: 100px;
       opacity: 0.1;
       transform: rotate(-15deg);
     }
-    .footprint-container svg { width: 150px; fill: var(--primary); }
+    .footprint-container svg { width: 300px; fill: var(--primary); }
 
   </style>
 </head>
@@ -197,10 +197,10 @@
     <!-- 内容层 -->
     <div class="content-layer">
       <!-- 头部 -->
-      <header style="text-align: center; margin-bottom: 60px;">
+      <header style="text-align: center; margin-bottom: 100px;">
         <div class="book-info">《崔玉涛育儿百科》 12 ~ 14 个月</div>
         <h1 class="main-title">了解宝宝的发育</h1>
-        <div style="font-size: 36px; color: var(--primary); font-family: 'ZCOOL XiaoWei', serif;">
+        <div style="font-size: 72px; color: var(--primary); font-family: 'ZCOOL XiaoWei', serif;">
           宝贝满周岁啦！🎉
         </div>
       </header>
